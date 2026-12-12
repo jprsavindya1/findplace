@@ -1,111 +1,231 @@
-.main-footer {
+/* ============================================================================
+   FINDPLACE — CEYLON TROPICAL MODERNISM SCOPED FOOTER
+   ============================================================================ */
+
+.slp-footer-root {
   width: 100%;
-  background: var(--bg-card);
-  margin-top: 40px;
-  font-family: var(--font-heading);
-  color: var(--text-main);
-}
-
-.footer-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
+  padding: 6px 28px 38px;
   box-sizing: border-box;
+  font-family: "DM Sans", "Plus Jakarta Sans", sans-serif;
+  position: relative;
+  z-index: 2;
 }
 
-/* TOP SECTION: POPULAR DESTINATIONS */
-.footer-top-section {
-  padding: 30px 0;
-  border-bottom: 1px solid var(--border-light);
-  background: var(--bg-card);
+.slp-footer-shell {
+  max-width: 1300px;
+  margin: 0 auto;
+  background: rgba(255, 253, 249, 0.94);
+  border: 1px solid rgba(200, 146, 58, 0.24);
+  border-radius: 28px;
+  padding: 34px 38px 26px;
+  box-shadow: 0 20px 44px -24px rgba(13, 59, 46, 0.14);
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.footer-top-section .footer-container {
+[data-theme="dark"] .slp-footer-shell {
+  background: #0d1c17;
+  border-color: rgba(224, 180, 98, 0.16);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.72);
+}
+
+.slp-footer-inner {
   display: flex;
   flex-direction: column;
-  align-items: center; /* CENTER ALIGN ALL TOP CONTENT */
-  text-align: center;
+  width: 100%;
 }
 
-.popular-title {
-  font-size: 1.4rem;
+.slp-footer-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.slp-footer-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.45rem;
   font-weight: 800;
   color: var(--text-main);
-  margin-bottom: 20px;
-  letter-spacing: -0.02em;
+  margin: 0 0 4px;
+  letter-spacing: -0.025em;
 }
 
-.footer-tabs {
-  display: flex;
-  justify-content: center; /* CENTER TABS */
-  gap: 12px;
-  margin-bottom: 30px;
-  width: 100%;
-  overflow-x: auto;
-  padding-bottom: 8px;
+.slp-footer-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0;
 }
 
-.footer-tab-btn {
-  padding: 8px 24px;
+.slp-footer-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-alt);
   border: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.slp-footer-tab {
+  padding: 7px 16px;
+  border: none;
   background: transparent;
-  color: var(--brand-accent);
-  border-radius: 30px;
+  color: var(--text-muted);
+  border-radius: 999px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
-.footer-tab-btn.active {
-  background: var(--brand-accent);
-  color: #ffffff;
-  border-color: var(--brand-accent);
-  box-shadow: 0 4px 12px rgba(0, 112, 243, 0.2);
+.slp-footer-tab:hover {
+  color: var(--text-main);
 }
 
-.destination-links-grid {
+.slp-footer-tab.active {
+  background: #0d3b2e;
+  color: #faf7f2;
+  box-shadow: 0 6px 14px -6px rgba(13, 59, 46, 0.5);
+}
+
+[data-theme="dark"] .slp-footer-tab.active {
+  background: linear-gradient(135deg, #c8923a, #e0b462);
+  color: #07110e;
+}
+
+.slp-footer-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* SPREAD ACROSS 5 COLUMNS */
-  gap: 12px 20px;
-  width: 100%; /* ENSURE FULL WIDTH */
-  text-align: left; /* BUT KEEP LINKS LEFT-ALIGNED WITHIN COLUMNS */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px 18px;
+  width: 100%;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--border-light);
 }
 
-.dest-link {
+.slp-footer-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 10px;
   color: var(--text-muted);
   text-decoration: none;
   font-size: 0.85rem;
-  transition: color 0.2s;
-  display: inline-block;
-  line-height: 1.4;
-  /* REMOVED ELLIPSIS AND NOWRAP FOR BALANCE */
+  font-weight: 500;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.dest-link:hover {
-  color: var(--brand-accent);
-  text-decoration: underline;
+.slp-footer-link-ico {
+  opacity: 0;
+  transform: translateX(-3px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  flex-shrink: 0;
 }
 
+.slp-footer-link:hover {
+  background: rgba(13, 59, 46, 0.06);
+  color: #0d3b2e;
+}
 
+[data-theme="dark"] .slp-footer-link:hover {
+  background: rgba(224, 180, 98, 0.1);
+  color: #f3ce84;
+}
 
+.slp-footer-link:hover .slp-footer-link-ico {
+  opacity: 1;
+  transform: translateX(0);
+}
 
+.slp-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+}
 
-/* RESPONSIVE BREKPOINTS */
-@media (max-width: 1024px) {
-  .destination-links-grid, .links-columns {
-    grid-template-columns: repeat(3, 1fr);
+.slp-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.slp-footer-brand strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.slp-footer-pin {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0d3b2e, #c8923a);
+  color: #faf7f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slp-footer-copy {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1040px) {
+  .slp-footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 768px) {
-  .destination-links-grid, .links-columns {
-    grid-template-columns: repeat(2, 1fr);
+  /* Extra bottom padding so native-style mobile bottom nav never overlaps footer */
+  .slp-footer-root {
+    padding: 4px 14px 96px;
+  }
+
+  .slp-footer-shell {
+    padding: 24px 18px 20px;
+    border-radius: 22px;
+  }
+
+  .slp-footer-tabs {
+    width: 100%;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+
+  .slp-footer-tab {
+    flex: 1;
+    text-align: center;
+    padding: 7px 8px;
+    font-size: 0.76rem;
+  }
+
+  .slp-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 480px) {
-  .destination-links-grid, .links-columns {
-    grid-template-columns: 1fr;
+@media (max-width: 460px) {
+  .slp-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+  }
+
+  .slp-footer-link {
+    font-size: 0.8rem;
+    padding: 6px 6px;
   }
 }

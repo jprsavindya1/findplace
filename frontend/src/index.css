@@ -1,48 +1,52 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  /* Extremely Premium Vercel/Linear Style Light Theme Base */
-  --bg-main: #FAFAFA;
+  /* Ceylon Tropical Modernism — Warm Sandstone, Tea Emerald & Burnished Gold */
+  --bg-main: #FAF7F2;
   --bg-card: #FFFFFF;
-  --text-main: #111111;
-  --text-muted: #666666;
-  --border-light: rgba(0, 0, 0, 0.08);
-  --border-hover: rgba(0, 0, 0, 0.15);
-  
-  --brand-primary: #000000;
-  --brand-accent: #0070F3;
-  --text-on-brand: #FFFFFF;
+  --text-main: #171E1B;
+  --text-muted: #55615B;
+  --border-light: rgba(13, 59, 46, 0.09);
+  --border-hover: rgba(200, 146, 58, 0.35);
+
+  --brand-primary: #0D3B2E;
+  --brand-accent: #0D5C46;
+  --brand-gold: #C8923A;
+  --brand-gold-soft: #E5BA6E;
+  --text-on-brand: #FAF7F2;
   --surface-card: #FFFFFF;
-  --text-dark: #111111;
-  --bg-alt: #F3F4F6;
+  --text-dark: #171E1B;
+  --bg-alt: #F2ECE1;
   --calendar-filter: invert(0.3);
 
   /* Typography */
-  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  --font-heading: 'Outfit', sans-serif;
+  --font-main: 'DM Sans', 'Plus Jakarta Sans', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
 
   /* Transitions */
   --theme-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 [data-theme='dark'] {
-  --bg-main: #0A0A0A;
-  --bg-card: #141414;
-  --text-main: #EDEDED;
-  --text-muted: #A1A1A1;
-  --border-light: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.15);
-  
-  --brand-primary: #FFFFFF;
-  --brand-accent: #0070F3;
-  --text-on-brand: #000000;
-  --surface-card: #141414;
-  --text-dark: #EDEDED;
-  --bg-alt: #1A1A1A;
-  --calendar-filter: invert(0.8) sepia(50%) saturate(1000%) hue-rotate(160deg);
+  --bg-main: #07110E;
+  --bg-card: #0E1D18;
+  --text-main: #F6F2EA;
+  --text-muted: #9FB0A8;
+  --border-light: rgba(229, 186, 110, 0.12);
+  --border-hover: rgba(229, 186, 110, 0.3);
 
-  /* Font Switch for Dark Mode */
-  --font-main: 'Outfit', sans-serif;
+  --brand-primary: #F6F2EA;
+  --brand-accent: #18A37A;
+  --brand-gold: #E0B462;
+  --brand-gold-soft: #F3CE84;
+  --text-on-brand: #07110E;
+  --surface-card: #0E1D18;
+  --text-dark: #F6F2EA;
+  --bg-alt: #132620;
+  --calendar-filter: invert(0.8) sepia(50%) saturate(1000%) hue-rotate(120deg);
+
+  --font-main: 'DM Sans', 'Plus Jakarta Sans', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
@@ -53,8 +57,9 @@ body {
   background-color: var(--bg-main);
   color: var(--text-main);
   transition: var(--theme-transition);
-  overflow-x: hidden; /* Prevent horizontal scroll shifts */
-  width: 100vw;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
 }
 
 h1, h2, h3, h4, h5, h6 {
