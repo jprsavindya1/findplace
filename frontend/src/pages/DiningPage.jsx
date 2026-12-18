@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 import { API_BASE_URL } from "../apiConfig";
+import { useLanguage } from "../context/LanguageContext";
 import "./DiningPage.css";
 import DiningSearchForm from "../components/DiningSearchForm";
 import RestaurantCard from "../components/RestaurantCard";
@@ -34,6 +35,7 @@ const ambienceOptions = [
 ];
 
 function DiningPage() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
@@ -166,25 +168,40 @@ function DiningPage() {
 
   return (
     <div className="dining-page-wrapper">
-      {/* ================= HERO SECTION ================= */}
-      <section className="dining-hero" style={{ backgroundImage: "url('/explore/dining_hero.png')" }}>
+      {/* ================= CEYLON DINING HERO SECTION ================= */}
+      <section
+        className="dining-hero"
+        style={{ backgroundImage: "url('/explore/dining_portal_ceylon.jpg')" }}
+      >
         <div className="dining-hero-overlay"></div>
-        <motion.div 
-          className="dining-hero-content"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <span className="dining-badge">Premium Table Reservations</span>
-          <h1>Find the Best Taste in Town</h1>
-          <p>Book a table at top-rated restaurants, beachfront bars, and cozy cafes.</p>
-        </motion.div>
-      </section>
+        <div className="dining-container dining-hero-inner">
+          <motion.div
+            className="dining-hero-content"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <span className="dining-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3.5C13.9 6.6 14.8 9.8 14.8 12.6C14.8 15.1 13.6 17.2 12 18.5C10.4 17.2 9.2 15.1 9.2 12.6C9.2 9.8 10.1 6.6 12 3.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/>
+                <path d="M12 18.5C9.2 17.8 6.4 15.8 5.2 12.7C4.7 11.2 4.6 9.6 4.9 8.2C7 9.4 8.6 11.4 9.5 13.9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M12 18.5C14.8 17.8 17.6 15.8 18.8 12.7C19.3 11.2 19.4 9.6 19.1 8.2C17 9.4 15.4 11.4 14.5 13.9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span>{t("diningHeroBadge")}</span>
+            </span>
+            <h1>
+              {t("diningHeroPre")} <em className="dining-title-serif">{t("diningHeroItalic")}</em>
+            </h1>
+            <p>
+              {t("diningHeroSub")}
+            </p>
+          </motion.div>
 
-      {/* ================= SEARCH FORM ================= */}
-      <div className="dining-search-form-wrapper">
-        <DiningSearchForm onSearch={(query) => navigate(`/dine${query}`)} />
-      </div>
+          <div className="dining-search-form-wrapper">
+            <DiningSearchForm onSearch={(query) => navigate(`/dine${query}`)} />
+          </div>
+        </div>
+      </section>
 
       {/* ================= RESULTS VIEW (DEFAULT) ================= */}
       <div className="dining-container results-layout">

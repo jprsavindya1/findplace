@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    OWNER BOOKINGS (ULTRA PREMIUM LUNA)
 ========================================================= */
 
@@ -64,7 +64,7 @@
   background: var(--brand-accent);
   border: none;
   color: white;
-  box-shadow: 0 10px 20px rgba(0, 112, 243, 0.2);
+  box-shadow: 0 10px 20px rgba(13, 92, 70, 0.2);
 }
 
 .btn-export-luxury:hover {
@@ -392,7 +392,7 @@
 }
 
 .ob-status-chip.completed {
-  background: rgba(0, 112, 243, 0.1);
+  background: rgba(13, 92, 70, 0.1);
   color: var(--brand-accent);
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
 import { API_BASE_URL } from "../apiConfig";
@@ -729,7 +729,7 @@ function OwnerDashboard() {
              <label>{businessType === 'dining' ? 'RESTAURANT COVER IMAGE' : 'PROPERTY IMAGE'}</label>
              <div className="upload-wrapper glass-input">
                 <input type="file" onChange={(e) => setImageFile(e.target.files[0])} />
-                <ImageIcon size={20} color="#003580" />
+                <ImageIcon size={20} color="#0d3b2e" />
              </div>
               {editingPlace && places.find(p => p.id === editingPlace)?.image && (
                <div className="existing-image-management">
@@ -757,7 +757,7 @@ function OwnerDashboard() {
              <label>GALLERY IMAGES {editingPlace ? '(ADD MORE)' : '(UP TO 10)'}</label>
              <div className="upload-wrapper glass-input">
                 <input type="file" multiple onChange={handleGalleryChange} />
-                <Upload size={20} color="#003580" />
+                <Upload size={20} color="#0d3b2e" />
              </div>
              
              {/* ⭐ NEW: Existing Gallery Management */}
@@ -817,7 +817,7 @@ function OwnerDashboard() {
              }}>
                 <div className="upload-wrapper glass-input" style={{ marginBottom: '12px' }}>
                    <input type="file" accept="application/pdf" onChange={(e) => setMenuPdfFile(e.target.files[0])} />
-                   <Upload size={20} color="#003580" />
+                   <Upload size={20} color="#0d3b2e" />
                 </div>
                 
                 {menuPdfFile ? (
@@ -841,8 +841,8 @@ function OwnerDashboard() {
              </div>
            </div>
           {businessType === 'dining' && (
-            <div className="form-group full-width" style={{ marginTop: '30px', padding: '25px', background: 'rgba(0, 53, 128, 0.03)', borderRadius: '24px', border: '1px dashed #cbd5e1' }}>
-               <h4 style={{ color: '#003580', fontWeight: '900', marginBottom: '15px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="form-group full-width" style={{ marginTop: '30px', padding: '25px', background: 'rgba(13, 59, 46, 0.03)', borderRadius: '24px', border: '1px dashed #cbd5e1' }}>
+               <h4 style={{ color: '#0d3b2e', fontWeight: '900', marginBottom: '15px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                  <Utensils size={20} /> QUICK MENU SETUP (PRE-ORDER FOOD)
                </h4>
                <p className="helper-text" style={{ marginBottom: '20px' }}>Add some initial food items that customers can pre-order when booking.</p>
@@ -871,7 +871,7 @@ function OwnerDashboard() {
                {tempMenuItems.length > 0 && (
                  <div className="temp-items-list" style={{ marginTop: '20px', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
                    {tempMenuItems.map(item => (
-                     <div key={item.id} style={{ background: 'white', border: '1px solid rgba(0, 53, 128, 0.1)', padding: '10px 14px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '12px', boxShadow: '0 4px 10px rgba(0,0,0,0.03)' }}>
+                     <div key={item.id} style={{ background: 'white', border: '1px solid rgba(13, 59, 46, 0.1)', padding: '10px 14px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '12px', boxShadow: '0 4px 10px rgba(0,0,0,0.03)' }}>
                         <div style={{ display: 'flex', flexDirection: 'column' }}>
                            <span style={{ fontSize: '0.85rem', fontWeight: '800', color: '#002147' }}>{item.name}</span>
                            <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: '600' }}>Rs. {item.price} • {item.category}</span>
@@ -969,7 +969,7 @@ function OwnerDashboard() {
             <label>PRIMARY ROOM PHOTO (NORMAL VIEW)</label>
             <div className="upload-wrapper glass-input">
               <input type="file" onChange={handleRoomImageChange} />
-              <ImageIcon size={20} color="#003580" />
+              <ImageIcon size={20} color="#0d3b2e" />
             </div>
             <p className="helper-text">This photo will be displayed as the main room thumbnail.</p>
           </div>
@@ -978,7 +978,7 @@ function OwnerDashboard() {
             <label>360° VIRTUAL TOUR IMAGE (EQUIRECTANGULAR)</label>
             <div className="upload-wrapper glass-input">
               <input type="file" onChange={handleRoom360FileChange} />
-              <Maximize size={20} color="#003580" />
+              <Maximize size={20} color="#0d3b2e" />
             </div>
             <p className="helper-text">Upload a high-quality panoramic image for an immersive experience.</p>
           </div>
@@ -1135,7 +1135,7 @@ function OwnerDashboard() {
                     setMenuImage(file);
                     if(file) setMenuImagePreview(URL.createObjectURL(file));
                   }} />
-                  <ImageIcon size={20} color="#003580" />
+                  <ImageIcon size={20} color="#0d3b2e" />
                </div>
                {menuImagePreview && (
                  <div style={{width: '60px', height: '60px', borderRadius: '8px', overflow: 'hidden', border: '1px solid #ccc', flexShrink: 0}}>
@@ -1230,17 +1230,17 @@ function OwnerDashboard() {
             <div>
                <div style={{ 
                  padding: '20px 25px', 
-                 background: 'linear-gradient(135deg, rgba(0, 53, 128, 0.04) 0%, rgba(0, 108, 228, 0.04) 100%)', 
+                 background: 'linear-gradient(135deg, rgba(13, 59, 46, 0.04) 0%, rgba(13, 92, 70, 0.04) 100%)', 
                  borderRadius: '24px', 
                  marginBottom: '30px', 
                  display: 'flex', 
                  justifyContent: 'space-between', 
                  alignItems: 'center',
-                 border: '1px solid rgba(0, 53, 128, 0.08)',
+                 border: '1px solid rgba(13, 59, 46, 0.08)',
                  boxShadow: '0 10px 30px rgba(0, 0, 0, 0.02)'
                }}>
                  <div>
-                   <strong style={{color:'#003580', fontSize: '1.05rem', display: 'block', marginBottom: '4px'}}>
+                   <strong style={{color:'#0d3b2e', fontSize: '1.05rem', display: 'block', marginBottom: '4px'}}>
                      <LayoutDashboard size={16} style={{verticalAlign: 'middle', marginRight: '8px'}}/>
                      Customer Booking Mode: {places.find(p=>p.id===Number(tablePlaceId))?.table_booking_mode === 'map' ? 'Visual 2D Map' : 'Standard List'}
                    </strong>
@@ -1277,17 +1277,17 @@ function OwnerDashboard() {
                {tablePlaceId && (
                  <div style={{ 
                    padding: '20px 25px', 
-                   background: 'linear-gradient(135deg, rgba(0, 53, 128, 0.04) 0%, rgba(0, 108, 228, 0.04) 100%)', 
+                   background: 'linear-gradient(135deg, rgba(13, 59, 46, 0.04) 0%, rgba(13, 92, 70, 0.04) 100%)', 
                    borderRadius: '24px', 
                    marginBottom: '30px', 
                    display: 'flex', 
                    justifyContent: 'space-between', 
                    alignItems: 'center',
-                   border: '1px solid rgba(0, 53, 128, 0.08)',
+                   border: '1px solid rgba(13, 59, 46, 0.08)',
                    boxShadow: '0 10px 30px rgba(0, 0, 0, 0.02)'
                  }}>
                    <div>
-                     <strong style={{color:'#003580', fontSize: '1.05rem', display: 'block', marginBottom: '4px'}}>
+                     <strong style={{color:'#0d3b2e', fontSize: '1.05rem', display: 'block', marginBottom: '4px'}}>
                        <LayoutDashboard size={16} style={{verticalAlign: 'middle', marginRight: '8px'}}/>
                        Customer Booking Mode: {places.find(p=>p.id===Number(tablePlaceId))?.table_booking_mode === 'map' ? 'Visual 2D Map' : 'Standard List'}
                      </strong>
@@ -1381,7 +1381,7 @@ function OwnerDashboard() {
                      className="btn-primary full-width" 
                      style={{
                         marginTop: '25px',
-                        background: 'linear-gradient(135deg, #002147 0%, #003580 100%)',
+                        background: 'linear-gradient(135deg, #002147 0%, #0d3b2e 100%)',
                         color: '#ffffff',
                         border: 'none',
                         padding: '12px',
@@ -1401,8 +1401,8 @@ function OwnerDashboard() {
                         style={{
                            marginTop: '10px',
                            background: '#f1f5f9',
-                           color: '#003580',
-                           border: '1px solid rgba(0, 53, 128, 0.1)',
+                           color: '#0d3b2e',
+                           border: '1px solid rgba(13, 59, 46, 0.1)',
                            padding: '10px',
                            borderRadius: '12px',
                            fontWeight: '700',

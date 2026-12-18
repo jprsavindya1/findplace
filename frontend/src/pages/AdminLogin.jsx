@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { ShieldCheck, Mail, Lock, AlertCircle, ArrowRight, Eye, EyeOff } from "lucide-react";
 
 import { API_BASE_URL } from "../apiConfig";
-import InteractiveNetwork from "../components/InteractiveNetwork";
 import "./AdminLogin.css";
 
 
@@ -67,7 +66,7 @@ function AdminLogin() {
 
   return (
     <div className="admin-auth-page">
-      <InteractiveNetwork />
+      <div className="admin-auth-ambient" aria-hidden="true" />
 
 
       <motion.div 

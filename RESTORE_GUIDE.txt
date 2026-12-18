@@ -1,0 +1,31 @@
+﻿============================================================
+FindPlace Project - Full Backup Restore Guide (2026-12-12)
+============================================================
+
+Me ZIP file eke athulath wena dewal:
+- Full Backend & Frontend source code (ada edit karapu files 8th ekka)
+- backend/.env & frontend/.env.local (API keys, DB config)
+- backend/uploads/ (119 images & PDFs)
+- findplace_backup_2026-12-12.sql (MySQL 'findplace' database backup - 19 tables)
+- .git/ (Git history & GitHub remote)
+
+Aluth laptop ekakata / Windows aluthin dammata passe restore karana widiha:
+
+1. ZIP file eka extract karanna (e.g. D:\Find Place).
+
+2. MySQL Database eka restore karanna:
+   - MySQL Server 8.0 & MySQL Workbench install karanna.
+   - MySQL Workbench open karala local server ekata connect wenna.
+   - Menu: Server -> Data Import -> "Import from Self-Contained File"
+   - 'findplace_backup_2026-12-12.sql' file eka select karala "Start Import" click karanna.
+   - (Aluth MySQL password ekak damma nam backend\.env file eke DB_PASSWORD eka update karanna.)
+
+3. Dependencies install karanna (Node.js install karala thiyenna ona):
+   - Backend:
+       cd backend
+       npm install
+       npm start (or node server.js)
+   - Frontend:
+       cd frontend
+       npm install
+       npm start

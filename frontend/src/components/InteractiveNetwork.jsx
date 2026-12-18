@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+﻿import React, { useEffect, useRef } from 'react';
 import './InteractiveNetwork.css';
 
 const InteractiveNetwork = () => {
@@ -70,7 +70,7 @@ const InteractiveNetwork = () => {
 
 
       draw() {
-        ctx.fillStyle = '#006CE4';
+        ctx.fillStyle = '#0d5c46';
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
@@ -93,7 +93,7 @@ const InteractiveNetwork = () => {
 
           if (distance < connectionDistance) {
             let opacity = 1 - distance / connectionDistance;
-            ctx.strokeStyle = `rgba(0, 108, 228, ${opacity * 0.2})`;
+            ctx.strokeStyle = `rgba(13, 92, 70, ${opacity * 0.2})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);

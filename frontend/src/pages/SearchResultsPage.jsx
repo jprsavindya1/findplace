@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { API_BASE_URL } from '../apiConfig';
+import { useLanguage } from '../context/LanguageContext';
 import { 
   Search, 
   MapPin, 
@@ -22,6 +23,7 @@ import SkeletonCard from '../components/SkeletonCard';
 import './SearchResultsPage.css';
 
 const SearchResultsPage = () => {
+  const { t } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
   const queryParams = new URLSearchParams(location.search);
@@ -184,32 +186,46 @@ const SearchResultsPage = () => {
 
   return (
     <div className="search-results-page">
-      {/* Premium Hero Section */}
-      <section className="results-hero-section">
+      {/* Ceylon Tropical Modernism Hero Section */}
+      <section
+        className="results-hero-section"
+        style={{ backgroundImage: "url('/explore/stays_portal_ceylon.jpg')" }}
+      >
         <div className="hero-overlay"></div>
         <div className="results-container hero-inner">
-          <motion.div 
+          <motion.div
             className="hero-text-content"
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="hero-badge-container">
-               <span className="hero-category-badge">PREMIUM ACCOMMODATIONS</span>
+              <span className="hero-category-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3.5C13.9 6.6 14.8 9.8 14.8 12.6C14.8 15.1 13.6 17.2 12 18.5C10.4 17.2 9.2 15.1 9.2 12.6C9.2 9.8 10.1 6.6 12 3.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/>
+                  <path d="M12 18.5C9.2 17.8 6.4 15.8 5.2 12.7C4.7 11.2 4.6 9.6 4.9 8.2C7 9.4 8.6 11.4 9.5 13.9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M12 18.5C14.8 17.8 17.6 15.8 18.8 12.7C19.3 11.2 19.4 9.6 19.1 8.2C17 9.4 15.4 11.4 14.5 13.9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                <span>{t("staysHeroBadge")}</span>
+              </span>
             </div>
             <h1 className="hero-main-title">
-              Find Your Perfect Stay {queryParams.get('area') ? `in ${queryParams.get('area')}` : 'in Sri Lanka'}
+              {t("staysHeroPre")}{" "}
+              <em className="hero-title-serif">
+                {queryParams.get('area') ? `in ${queryParams.get('area')}` : t("staysHeroItalic")}
+              </em>
             </h1>
-            <p className="hero-subtext">Discover extraordinary places for your next escape.</p>
+            <p className="hero-subtext">
+              {t("staysHeroSub")}
+            </p>
           </motion.div>
-        </div>
 
-        {/* Floating search form moved outside hero-inner for perfect straddling */}
-        <div className="hero-search-wrapper">
-          <StaySearchForm 
-            onSearch={(query) => navigate(`/search${query}`)} 
-            initialCategory={filters.category}
-          />
+          <div className="hero-search-wrapper">
+            <StaySearchForm
+              onSearch={(query) => navigate(`/search${query}`)}
+              initialCategory={filters.category}
+            />
+          </div>
         </div>
       </section>
 

@@ -1,5 +1,5 @@
-.fuel-estimator-card {
-  background: rgba(15, 23, 42, 0.6);
+﻿.fuel-estimator-card {
+  background: rgba(12, 29, 23, 0.6);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
@@ -107,9 +107,9 @@
 }
 
 .vehicle-tab.active {
-  background: #3b82f6;
+  background: #145c47;
   color: #fff;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 12px rgba(13, 92, 70, 0.4);
 }
 
 .price-input-wrapper {
@@ -139,7 +139,7 @@
 }
 
 .price-input-wrapper input:focus {
-  border-color: #3b82f6;
+  border-color: #145c47;
 }
 
 .estimator-results {

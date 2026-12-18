@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { ThemeProvider } from "./context/ThemeContext";
+import { LanguageProvider } from "./context/LanguageContext";
 
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -31,8 +32,9 @@ import SmartPlanner from "./pages/SmartPlanner/SmartPlanner"; // ⭐ AI Smart It
 
 function App() {
   return (
-    <ThemeProvider>
-      <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID || ""}>
+    <LanguageProvider>
+      <ThemeProvider>
+        <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID || ""}>
         <BrowserRouter>
 
           {/* Global Navigation */}
@@ -116,6 +118,7 @@ function App() {
         </BrowserRouter>
       </GoogleOAuthProvider>
     </ThemeProvider>
+  </LanguageProvider>
   );
 }
 

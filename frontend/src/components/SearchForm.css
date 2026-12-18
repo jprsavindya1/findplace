@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    ULTRA PREMIUM SEARCH FORM (DARK THEME)
 ========================================================= */
 .search-form {
@@ -134,12 +134,12 @@
   gap: 8px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   margin-left: auto;
-  box-shadow: 0 8px 20px rgba(0, 112, 243, 0.2);
+  box-shadow: 0 8px 20px rgba(13, 92, 70, 0.2);
 }
 
 .search-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0, 112, 243, 0.3);
+  box-shadow: 0 10px 25px rgba(13, 92, 70, 0.3);
   filter: brightness(1.1);
 }
 

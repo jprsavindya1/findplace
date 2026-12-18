@@ -1,4 +1,4 @@
-.interactive-floor-plan {
+﻿.interactive-floor-plan {
     margin-top: 1.5rem;
     background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(20px);
@@ -7,7 +7,7 @@
     padding: 1.5rem;
     box-shadow: 
         0 4px 6px -1px rgba(0, 0, 0, 0.05),
-        0 20px 25px -5px rgba(0, 53, 128, 0.05);
+        0 20px 25px -5px rgba(13, 59, 46, 0.05);
 }
 
 .map-header h3 {
@@ -26,7 +26,7 @@
 .viewport-container {
     background: #f8fafc;
     border-radius: 20px;
-    border: 1px solid rgba(0, 53, 128, 0.05);
+    border: 1px solid rgba(13, 59, 46, 0.05);
     overflow: auto;
     position: relative;
     height: 400px; /* FIXED HEIGHT FOR COMPACTNESS */
@@ -71,12 +71,12 @@
 .table-map-node.rect { border-radius: 8px; }
 .table-map-node.circle { border-radius: 50%; }
 
-.table-map-node.size-small { background: #3b82f6; border-color: rgba(255,255,255,0.3); }
+.table-map-node.size-small { background: #145c47; border-color: rgba(255,255,255,0.3); }
 .table-map-node.size-medium { background: #10b981; border-color: rgba(255,255,255,0.3); }
 .table-map-node.size-large { background: #f59e0b; border-color: rgba(255,255,255,0.3); }
 
 .table-map-node.available {
-    background: rgba(0, 53, 128, 0.7);
+    background: rgba(13, 59, 46, 0.7);
     backdrop-filter: blur(4px);
 }
 
@@ -88,9 +88,9 @@
 }
 
 .table-map-node.selected {
-    background: #003580;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+    background: #0d3b2e;
+    border-color: #145c47;
+    box-shadow: 0 0 0 4px rgba(13, 92, 70, 0.3);
     z-index: 5;
 }
 
@@ -124,7 +124,7 @@
 .selected-indicator {
     position: absolute;
     inset: -4px;
-    border: 2px solid #3b82f6;
+    border: 2px solid #145c47;
     border-radius: inherit;
     animation: pulse-select 2s infinite;
 }
@@ -158,7 +158,7 @@
 .zoom-lite span {
     font-size: 0.75rem;
     font-weight: 800;
-    color: #003580;
+    color: #0d3b2e;
 }
 
 .map-legend {
@@ -192,16 +192,16 @@
     border-radius: 50%;
 }
 
-.dot.small { background: #3b82f6; }
+.dot.small { background: #145c47; }
 .dot.medium { background: #10b981; }
 .dot.large { background: #f59e0b; }
 .dot.occupied { background: #ef4444; }
-.dot.selected { background: #003580; }
+.dot.selected { background: #0d3b2e; }
 
 .selection-summary {
     margin-top: 1.5rem;
     padding: 1rem;
-    background: #003580;
+    background: #0d3b2e;
     border-radius: 16px;
     display: flex;
     justify-content: space-between;
@@ -226,7 +226,7 @@
     padding: 2rem;
     text-align: center;
     font-weight: 700;
-    color: #003580;
+    color: #0d3b2e;
     animation: pulse 1.5s infinite;
 }
 

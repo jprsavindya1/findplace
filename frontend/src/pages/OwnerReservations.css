@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    OWNER RESERVATIONS (LUNA PREMIUM)
 ========================================================= */
 
@@ -271,8 +271,8 @@
 }
 
 .or-time-pill.end {
-  background: rgba(0, 112, 243, 0.05);
-  border-color: rgba(0, 112, 243, 0.1);
+  background: rgba(13, 92, 70, 0.05);
+  border-color: rgba(13, 92, 70, 0.1);
   color: var(--brand-accent);
 }
 
@@ -310,7 +310,7 @@
   border-radius: 8px;
   font-weight: 800;
   font-size: 11px;
-  box-shadow: 0 4px 6px rgba(0, 112, 243, 0.15);
+  box-shadow: 0 4px 6px rgba(13, 92, 70, 0.15);
   white-space: nowrap;
 }
 
@@ -345,9 +345,9 @@
 }
 
 .or-status-chip.completed {
-  background: rgba(0, 112, 243, 0.1);
+  background: rgba(13, 92, 70, 0.1);
   color: var(--brand-accent);
-  border-color: rgba(0, 112, 243, 0.2);
+  border-color: rgba(13, 92, 70, 0.2);
 }
 
 /* Actions */
@@ -368,7 +368,7 @@
   font-weight: 800;
   cursor: pointer;
   transition: all 0.2s;
-  box-shadow: 0 4px 6px rgba(0, 112, 243, 0.2);
+  box-shadow: 0 4px 6px rgba(13, 92, 70, 0.2);
 }
 
 .or-btn-danger {
@@ -580,7 +580,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 10px 20px rgba(0, 112, 243, 0.2);
+  box-shadow: 0 10px 20px rgba(13, 92, 70, 0.2);
 }
 
 .or-total-banner .total-val {

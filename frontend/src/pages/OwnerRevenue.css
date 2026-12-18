@@ -1,4 +1,4 @@
-.revenue-dashboard {
+﻿.revenue-dashboard {
   animation: fadeIn 0.4s ease-out;
 }
 
@@ -166,11 +166,11 @@
 /* Item Status Theme: Ongoing (Blue) */
 .status-item.ongoing {
   background: var(--bg-alt);
-  border-color: rgba(59, 130, 246, 0.2);
+  border-color: rgba(13, 92, 70, 0.2);
 }
 
-.status-item.ongoing .status-text h4 { color: #3b82f6; }
-.status-item.ongoing .status-value { color: #3b82f6; }
+.status-item.ongoing .status-text h4 { color: #145c47; }
+.status-item.ongoing .status-value { color: #145c47; }
 
 /* Item Status Theme: Completed (Red) */
 .status-item.completed {

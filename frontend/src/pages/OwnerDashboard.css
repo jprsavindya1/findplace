@@ -42,7 +42,7 @@
   width: 240px;
   background: var(--bg-card);
   backdrop-filter: blur(40px);
-  border-right: 1px solid var(--border-light);
+  border-right: 1px solid rgba(200, 146, 58, 0.22);
   padding: 40px 16px;
   display: flex;
   flex-direction: column;
@@ -55,12 +55,12 @@
 
 .sidebar-title {
   font-family: var(--font-heading);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--brand-accent);
-  margin-bottom: 28px;
+  letter-spacing: 0.14em;
+  color: var(--brand-gold);
+  margin-bottom: 24px;
   opacity: 1;
   padding-left: 16px;
 }
@@ -100,16 +100,16 @@
 }
 
 .sidebar-btn.active {
-  background: linear-gradient(90deg, rgba(0, 112, 243, 0.15) 0%, transparent 100%);
+  background: linear-gradient(90deg, rgba(13, 92, 70, 0.15) 0%, transparent 100%);
   color: var(--brand-accent);
   border-left: 3px solid var(--brand-accent);
   border-radius: 0 12px 12px 0;
-  box-shadow: -10px 0 20px -10px rgba(0, 112, 243, 0.3);
+  box-shadow: -10px 0 20px -10px rgba(13, 92, 70, 0.3);
 }
 
 .sidebar-btn.active svg {
   color: var(--brand-accent);
-  filter: drop-shadow(0 0 8px rgba(0, 112, 243, 0.5));
+  filter: drop-shadow(0 0 8px rgba(13, 92, 70, 0.5));
   transform: scale(1.1);
 }
 
@@ -121,7 +121,7 @@
   top: 0;
   height: 100%;
   width: 100%;
-  background: radial-gradient(circle at left, rgba(0, 112, 243, 0.1), transparent 70%);
+  background: radial-gradient(circle at left, rgba(13, 92, 70, 0.1), transparent 70%);
   pointer-events: none;
 }
 
@@ -141,7 +141,7 @@
 }
 
 .content-header h2 {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-heading);
   font-size: 3rem;
   font-weight: 900;
   color: var(--text-main);
@@ -199,12 +199,12 @@
 .pd-analytics-select:hover {
   transform: translateY(-2px);
   border-color: var(--brand-accent);
-  box-shadow: 0 8px 25px rgba(0, 112, 243, 0.12);
+  box-shadow: 0 8px 25px rgba(13, 92, 70, 0.12);
 }
 
 .pd-analytics-select:focus {
   border-color: var(--brand-accent);
-  box-shadow: 0 0 0 4px rgba(0, 112, 243, 0.1);
+  box-shadow: 0 0 0 4px rgba(13, 92, 70, 0.1);
 }
 
 /* KPI CARDS */
@@ -221,7 +221,7 @@
 }
 
 .dashboard-card h3 {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--text-main);
@@ -310,15 +310,15 @@ select.glass-select {
 
 .glass-select:hover,
 select.glass-select:hover {
-  border-color: #003580;
-  box-shadow: 0 6px 15px rgba(0, 53, 128, 0.1);
+  border-color: #0d3b2e;
+  box-shadow: 0 6px 15px rgba(13, 59, 46, 0.1);
   transform: translateY(-2px);
 }
 
 .glass-select:focus,
 select.glass-select:focus {
-  border-color: #006CE4;
-  box-shadow: 0 0 0 4px rgba(0, 108, 228, 0.15);
+  border-color: #0d5c46;
+  box-shadow: 0 0 0 4px rgba(13, 92, 70, 0.15);
 }
 
 /* Fix visibility of options in dark theme */
@@ -337,7 +337,7 @@ select.glass-select:focus {
 .owner-form textarea:focus {
   border-color: var(--brand-accent);
   background: var(--bg-alt);
-  box-shadow: 0 0 0 4px rgba(0, 108, 228, 0.1);
+  box-shadow: 0 0 0 4px rgba(13, 92, 70, 0.1);
 }
 
 .amenities-grid {
@@ -374,7 +374,7 @@ select.glass-select:focus {
 .amenity-label input[type="checkbox"] {
   width: 16px;
   height: 16px;
-  accent-color: #003580;
+  accent-color: #0d3b2e;
   cursor: pointer;
 }
 
@@ -418,7 +418,7 @@ select.glass-select:focus {
 }
 
 .item-title {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.1rem;
   font-weight: 800;
   color: var(--text-main);
@@ -461,23 +461,23 @@ select.glass-select:focus {
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border: none;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-heading);
 }
 
 .btn-primary, 
 .owner-dashboard .btn-primary,
 .owner-content .btn-primary {
-  background: linear-gradient(135deg, #002147 0%, #003580 100%) !important;
+  background: linear-gradient(135deg, #002147 0%, #0d3b2e 100%) !important;
   color: #ffffff !important;
   box-shadow: 0 10px 25px rgba(0, 33, 71, 0.25) !important;
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  font-family: 'Outfit', sans-serif !important;
+  font-family: var(--font-heading);
 }
 
 .btn-primary:hover, 
 .owner-dashboard .btn-primary:hover {
   transform: translateY(-3px) scale(1.02) !important;
-  box-shadow: 0 15px 35px rgba(0, 112, 243, 0.4) !important;
+  box-shadow: 0 15px 35px rgba(13, 92, 70, 0.4) !important;
   filter: brightness(1.1) !important;
 }
 
@@ -489,7 +489,7 @@ select.glass-select:focus {
 
 .btn-secondary:hover {
   background: #e2e8f0;
-  border-color: #003580;
+  border-color: #0d3b2e;
   transform: translateY(-2px);
 }
 
@@ -540,7 +540,7 @@ select.glass-select:focus {
 .upload-wrapper:hover {
   background: var(--bg-alt);
   border-color: var(--brand-accent);
-  box-shadow: 0 4px 12px rgba(0, 112, 243, 0.1);
+  box-shadow: 0 4px 12px rgba(13, 92, 70, 0.1);
 }
 
 .upload-wrapper input[type="file"] {
@@ -556,7 +556,7 @@ select.glass-select:focus {
 
 /* Custom look for 'Choose File' text */
 .upload-wrapper input[type="file"]::file-selector-button {
-  background: #003580;
+  background: #0d3b2e;
   color: white;
   border: none;
   padding: 6px 12px;
@@ -693,9 +693,9 @@ select.glass-select:focus {
 
 .pending-file-chip:hover {
   background: white;
-  border-color: #006CE4;
+  border-color: #0d5c46;
   transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0, 53, 128, 0.1);
+  box-shadow: 0 4px 8px rgba(13, 59, 46, 0.1);
 }
 
 .file-name-truncate {
@@ -808,17 +808,17 @@ select.glass-select:focus {
   background: #FFFFFF;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 15px 35px rgba(0, 53, 128, 0.05), 0 5px 15px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 15px 35px rgba(13, 59, 46, 0.05), 0 5px 15px rgba(0, 0, 0, 0.03);
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid rgba(0, 53, 128, 0.08);
+  border: 1px solid rgba(13, 59, 46, 0.08);
   display: flex;
   flex-direction: column;
 }
 
 .premium-card:hover {
   transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 30px 60px rgba(0, 53, 128, 0.12);
-  border-color: #006CE4;
+  box-shadow: 0 30px 60px rgba(13, 59, 46, 0.12);
+  border-color: #0d5c46;
 }
 
 .status-badge-overlay {
@@ -841,10 +841,10 @@ select.glass-select:focus {
 .status-badge-overlay.rejected { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
 
 .item-title-navy {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 800;
-  color: #003580;
+  color: #0d3b2e;
   margin-bottom: 6px;
 }
 
@@ -860,7 +860,7 @@ select.glass-select:focus {
 .item-price-premium {
   font-size: 1.4rem;
   font-weight: 900;
-  color: #006CE4;
+  color: #0d5c46;
 }
 
 .item-card-actions {
@@ -869,7 +869,7 @@ select.glass-select:focus {
   gap: 10px;
   padding: 16px;
   margin-top: auto;
-  border-top: 1px solid rgba(0, 53, 128, 0.05);
+  border-top: 1px solid rgba(13, 59, 46, 0.05);
   background: #F8FAFC;
 }
 
@@ -888,13 +888,13 @@ select.glass-select:focus {
 }
 
 .btn-edit-premium {
-  background: rgba(0, 53, 128, 0.05);
-  color: #003580;
-  border-color: rgba(0, 53, 128, 0.1);
+  background: rgba(13, 59, 46, 0.05);
+  color: #0d3b2e;
+  border-color: rgba(13, 59, 46, 0.1);
 }
 
 .btn-edit-premium:hover {
-  background: #003580;
+  background: #0d3b2e;
   color: #FFFFFF;
   transform: translateY(-2px);
 }
@@ -912,13 +912,13 @@ select.glass-select:focus {
 }
 
 .section-title-navy {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 900;
-  color: #003580;
+  color: #0d3b2e;
   margin: 40px 0 24px;
   padding-left: 4px;
-  border-left: 5px solid #006CE4;
+  border-left: 5px solid #0d5c46;
 }
 
 /* ================= PREMIUM ROOM CARDS ================= */
@@ -937,7 +937,7 @@ select.glass-select:focus {
   border: 1px solid rgba(255, 255, 255, 0.5);
   padding: 0;
   position: relative;
-  box-shadow: 0 10px 40px rgba(0, 53, 128, 0.05);
+  box-shadow: 0 10px 40px rgba(13, 59, 46, 0.05);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   display: flex;
   flex-direction: column;
@@ -946,7 +946,7 @@ select.glass-select:focus {
 
 .room-card-premium:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 50px rgba(0, 53, 128, 0.1);
+  box-shadow: 0 20px 50px rgba(13, 59, 46, 0.1);
   background: rgba(255, 255, 255, 1);
 }
 
@@ -975,7 +975,7 @@ select.glass-select:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(0, 53, 128, 0.05), rgba(0, 53, 128, 0.1));
+  background: linear-gradient(135deg, rgba(13, 59, 46, 0.05), rgba(13, 59, 46, 0.1));
 }
 
 .room-actions-overlay {
@@ -1004,7 +1004,7 @@ select.glass-select:focus {
 }
 
 .room-action-mini.edit:hover {
-  background: #006CE4;
+  background: #0d5c46;
   color: white;
 }
 
@@ -1021,10 +1021,10 @@ select.glass-select:focus {
 }
 
 .room-title-premium {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 800;
-  color: #003580;
+  color: #0d3b2e;
   margin: 0;
   line-height: 1.2;
 }
@@ -1032,7 +1032,7 @@ select.glass-select:focus {
 .room-price-premium {
   font-size: 1.5rem;
   font-weight: 900;
-  color: #006CE4;
+  color: #0d5c46;
   margin: 4px 0;
 }
 
@@ -1062,8 +1062,8 @@ select.glass-select:focus {
 }
 
 .room-tag-slate.occupancy {
-  background: rgba(0, 53, 128, 0.05);
-  color: #003580;
+  background: rgba(13, 59, 46, 0.05);
+  color: #0d3b2e;
 }
 
 .room-tag-slate.tour {
@@ -1110,7 +1110,7 @@ select.glass-select:focus {
 
 .menu-card-premium:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 50px rgba(0, 112, 243, 0.1);
+  box-shadow: 0 20px 50px rgba(13, 92, 70, 0.1);
   background: var(--bg-alt);
 }
 
@@ -1139,7 +1139,7 @@ select.glass-select:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(0, 112, 243, 0.05), rgba(0, 112, 243, 0.1));
+  background: linear-gradient(135deg, rgba(13, 92, 70, 0.05), rgba(13, 92, 70, 0.1));
 }
 
 .menu-actions-overlay {
@@ -1184,7 +1184,7 @@ select.glass-select:focus {
 }
 
 .menu-title-navy {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.2rem;
   font-weight: 800;
   color: var(--text-main);

@@ -1,4 +1,4 @@
-.category-page {
+﻿.category-page {
   width: 100%;
   min-height: 100vh;
   background: var(--bg-main);
@@ -26,7 +26,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, rgba(0, 53, 128, 0.4) 0%, rgba(0, 0, 0, 0.6) 100%);
+  background: linear-gradient(180deg, rgba(13, 59, 46, 0.4) 0%, rgba(0, 0, 0, 0.6) 100%);
   z-index: 1;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .category-hero-title {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-heading);
   font-size: 3.5rem;
   font-weight: 900;
   color: white;
@@ -93,8 +93,8 @@
 
 .trust-icon-wrapper {
   font-size: 1.5rem;
-  color: #003580;
-  background: rgba(0, 53, 128, 0.1);
+  color: #0d3b2e;
+  background: rgba(13, 59, 46, 0.1);
   width: 48px;
   height: 48px;
   display: flex;
@@ -136,7 +136,7 @@
   transform: translateX(-50%);
   width: 40px;
   height: 2px;
-  background: #003580;
+  background: #0d3b2e;
   border-radius: 2px;
   opacity: 0.1;
 }
@@ -179,14 +179,14 @@
 
 .feature-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(0, 53, 128, 0.1);
-  border-color: rgba(0, 53, 128, 0.2);
+  box-shadow: 0 20px 40px rgba(13, 59, 46, 0.1);
+  border-color: rgba(13, 59, 46, 0.2);
 }
 
 .feature-icon {
   width: 64px;
   height: 64px;
-  background: #003580;
+  background: #0d3b2e;
   color: white;
   font-size: 1.5rem;
   display: flex;
@@ -194,7 +194,7 @@
   justify-content: center;
   border-radius: 18px;
   margin: 0 auto 20px auto;
-  box-shadow: 0 8px 20px rgba(0, 53, 128, 0.3);
+  box-shadow: 0 8px 20px rgba(13, 59, 46, 0.3);
   transition: transform 0.3s ease;
 }
 
@@ -265,7 +265,7 @@
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #003580 rgba(0, 0, 0, 0.05);
+  scrollbar-color: #0d3b2e rgba(0, 0, 0, 0.05);
 }
 
 .destinations-grid::-webkit-scrollbar {
@@ -278,7 +278,7 @@
 }
 
 .destinations-grid::-webkit-scrollbar-thumb {
-  background: #003580;
+  background: #0d3b2e;
   border-radius: 10px;
 }
 
@@ -340,7 +340,7 @@
 }
 
 .destination-info h3 {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 4px;
@@ -394,7 +394,7 @@
 }
 
 .faq-item:hover {
-  border-color: #003580;
+  border-color: #0d3b2e;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
@@ -416,7 +416,7 @@
 
 .faq-item.open .chevron-icon {
   transform: rotate(180deg);
-  color: #003580;
+  color: #0d3b2e;
 }
 
 

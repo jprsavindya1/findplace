@@ -1,4 +1,4 @@
-.accommodation-card-modern {
+﻿.accommodation-card-modern {
   background: var(--bg-card);
   border-radius: 20px;
   overflow: hidden;
@@ -11,7 +11,7 @@
 
 .accommodation-card-modern:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(0, 112, 243, 0.08);
+  box-shadow: 0 20px 40px rgba(13, 92, 70, 0.08);
   border-color: var(--brand-accent);
 }
 
@@ -154,7 +154,7 @@
   border-radius: 10px 10px 10px 0;
   font-weight: 900;
   font-size: 1.25rem;
-  box-shadow: 0 4px 10px rgba(0, 112, 243, 0.2);
+  box-shadow: 0 4px 10px rgba(13, 92, 70, 0.2);
 }
 
 /* Tags & Badges */
@@ -259,13 +259,13 @@
   gap: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 6px 12px rgba(0, 112, 243, 0.1);
+  box-shadow: 0 6px 12px rgba(13, 92, 70, 0.1);
 }
 
 .acc-see-availability-btn:hover {
   background: var(--brand-accent);
   transform: scale(1.02) translateX(3px);
-  box-shadow: 0 10px 20px rgba(0, 112, 243, 0.2);
+  box-shadow: 0 10px 20px rgba(13, 92, 70, 0.2);
   filter: brightness(1.1);
 }
 

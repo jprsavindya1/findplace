@@ -3,9 +3,9 @@
 ========================================================= */
 
 :root {
-  --luna-teal: #003580;
-  --luna-light: #006CE4;
-  --luna-steel: #006CE4;
+  --luna-teal: #0d3b2e;
+  --luna-light: #0d5c46;
+  --luna-steel: #0d5c46;
   --luna-black: #FFFFFF;
 }
 
@@ -49,7 +49,7 @@
   background: var(--bg-card);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border-right: 1px solid var(--border-light);
+  border-right: 1px solid rgba(200, 146, 58, 0.22);
   padding: 32px 16px;
   display: flex;
   flex-direction: column;
@@ -62,12 +62,12 @@
 
 .admin-sidebar-title {
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--brand-accent);
-  margin-bottom: 32px;
+  letter-spacing: 0.14em;
+  color: var(--brand-gold);
+  margin-bottom: 28px;
   padding-left: 14px;
   display: flex;
   align-items: center;
@@ -116,16 +116,16 @@
 }
 
 .admin-sidebar-btn.active {
-  background: linear-gradient(90deg, rgba(0, 112, 243, 0.15) 0%, transparent 100%);
+  background: linear-gradient(90deg, rgba(13, 92, 70, 0.15) 0%, transparent 100%);
   color: var(--brand-accent);
   border-left: 3px solid var(--brand-accent);
   border-radius: 0 14px 14px 0;
-  box-shadow: -10px 0 20px -10px rgba(0, 112, 243, 0.3);
+  box-shadow: -10px 0 20px -10px rgba(13, 92, 70, 0.3);
 }
 
 .admin-sidebar-btn.active svg {
   color: var(--brand-accent);
-  filter: drop-shadow(0 0 8px rgba(0, 112, 243, 0.5));
+  filter: drop-shadow(0 0 8px rgba(13, 92, 70, 0.5));
 }
 
 /* ================= MAIN CONTENT ================= */
@@ -240,9 +240,9 @@
 }
 
 .role-badge.admin {
-  background: rgba(0, 112, 243, 0.1);
+  background: rgba(13, 92, 70, 0.1);
   color: var(--brand-accent);
-  border-color: rgba(0, 112, 243, 0.2);
+  border-color: rgba(13, 92, 70, 0.2);
 }
 
 /* ================= ACTION BUTTONS ================= */
@@ -267,13 +267,13 @@
 .admin-btn.approve {
   background: var(--brand-accent);
   color: white;
-  box-shadow: 0 4px 15px rgba(0, 112, 243, 0.2);
+  box-shadow: 0 4px 15px rgba(13, 92, 70, 0.2);
 }
 
 .admin-btn.approve:hover {
   transform: translateY(-2px);
   filter: brightness(1.1);
-  box-shadow: 0 8px 20px rgba(0, 112, 243, 0.3);
+  box-shadow: 0 8px 20px rgba(13, 92, 70, 0.3);
 }
 
 .admin-btn.reject, 
@@ -343,7 +343,7 @@
   color: white;
 }
 
-.kpi-icon.users { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+.kpi-icon.users { background: linear-gradient(135deg, #0ea5e9, #145c47); }
 .kpi-icon.places { background: linear-gradient(135deg, #10b981, #059669); }
 .kpi-icon.bookings { background: linear-gradient(135deg, #6366f1, #4f46e5); }
 
@@ -596,7 +596,7 @@
   
   .admin-sidebar-btn.active {
     border-left: none;
-    background: rgba(0, 53, 128, 0.15);
+    background: rgba(13, 59, 46, 0.15);
   }
   
   .admin-content {

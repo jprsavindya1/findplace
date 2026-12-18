@@ -1,290 +1,221 @@
-/* =========================================================
-   LUNA THEME ADMIN LOGIN (ULTRA PREMIUM)
-========================================================= */
-
-:root {
-  --luna-teal: #003580;
-  --luna-light: #006CE4;
-  --luna-steel: #006CE4;
-  --luna-black: #FFFFFF;
-}
+/* ============================================================================
+   FINDPLACE — CEYLON TROPICAL MODERNISM ADMIN LOGIN PAGE
+   ============================================================================ */
 
 .admin-auth-page {
+  --aa-bg: #faf7f2;
+  --aa-surface: #ffffff;
+  --aa-surface-alt: #f4efe6;
+  --aa-text: #171e1b;
+  --aa-muted: #525f58;
+  --aa-emerald: #0d3b2e;
+  --aa-emerald-mid: #145c47;
+  --aa-gold: #c8923a;
+  --aa-gold-light: #e5ba6e;
+  --aa-border: rgba(13, 59, 46, 0.12);
+  --aa-border-gold: rgba(200, 146, 58, 0.3);
+
+  position: relative;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 40px 16px;
-  position: relative;
-  background: var(--bg-main);
-  overflow: hidden;
-  color: var(--text-main);
-}
-
-/* Background handled by InteractiveNetwork */
-
-
-/* ----- glass login card ----- */
-.admin-auth-card {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  max-width: 330px; /* Reduced */
-  padding: 24px 20px; /* Compact padding */
-  border-radius: 24px;
-  background: var(--bg-card);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border-light);
-  box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.1);
-  text-align: center;
-}
-
-
-/* ----- badge ----- */
-.admin-auth-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--brand-accent);
-  background: var(--bg-alt);
-  border: 1px solid var(--border-light);
-  margin-bottom: 24px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-/* ----- title & subtitle ----- */
-.admin-auth-title {
-  margin: 0 0 8px;
-  font-family: var(--font-heading);
-  font-size: 1.6rem; /* Compact title */
-  font-weight: 800;
-  color: var(--text-main);
-  letter-spacing: -0.03em;
-}
-
-
-.admin-auth-subtitle {
-  margin: 0 0 24px;
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.4;
-  font-weight: 500;
-}
-
-
-/* ----- error box ----- */
-.admin-auth-error {
-  margin: 0 0 28px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #fca5a5;
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.2);
+  padding: 104px 20px 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  background: var(--aa-bg);
+  color: var(--aa-text);
+  font-family: var(--font-main);
 }
 
-/* ----- form ----- */
+[data-theme="dark"] .admin-auth-page {
+  --aa-bg: #07110e;
+  --aa-surface: #0e1e18;
+  --aa-surface-alt: #132820;
+  --aa-text: #f6f2ea;
+  --aa-muted: #9eb0a7;
+  --aa-emerald: #18a37a;
+  --aa-emerald-mid: #22c595;
+  --aa-border: rgba(229, 186, 110, 0.16);
+}
+
+.admin-auth-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(600px 400px at 18% 20%, rgba(200, 146, 58, 0.1) 0%, transparent 70%),
+    radial-gradient(540px 400px at 84% 82%, rgba(13, 59, 46, 0.09) 0%, transparent 70%);
+  z-index: 0;
+}
+
+.admin-auth-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  background: var(--aa-surface);
+  border: 1px solid var(--aa-border-gold);
+  border-radius: 26px;
+  padding: 34px 32px 28px;
+  box-shadow: 0 28px 64px -26px rgba(13, 59, 46, 0.25);
+}
+
+.admin-auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--aa-surface-alt);
+  border: 1px solid var(--aa-border-gold);
+  color: var(--aa-emerald);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.admin-auth-title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: var(--aa-text);
+}
+
+.admin-auth-subtitle {
+  margin: 0 0 22px;
+  font-size: 0.9rem;
+  color: var(--aa-muted);
+}
+
+.admin-auth-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: rgba(185, 28, 28, 0.08);
+  border: 1px solid rgba(185, 28, 28, 0.24);
+  color: #b91c1c;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
 .admin-auth-form {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  text-align: left;
 }
 
 .admin-field-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .admin-auth-label {
-  font-size: 10px; /* Smaller label */
-  font-weight: 800;
-  color: var(--brand-accent);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-left: 2px;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--aa-text);
 }
 
-
-/* ----- inputs ----- */
 .admin-input-wrapper {
   position: relative;
   display: flex;
   align-items: center;
-  height: 44px;
-  background: var(--bg-main);
-  border: 1px solid var(--border-light);
-  border-radius: 10px;
-  transition: border-color 0.3s, box-shadow 0.3s;
-  /* NO overflow:hidden — lets eye button render fully */
 }
 
-.admin-input-wrapper:focus-within {
-  border-color: var(--brand-accent);
-  box-shadow: 0 0 0 4px rgba(0, 112, 243, 0.1);
-}
-
-/* Left lock/mail icon — flex item with fixed width */
-.admin-input-wrapper > svg:first-child {
-  flex-shrink: 0;
-  width: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  opacity: 0.7;
+.admin-input-wrapper > svg {
+  position: absolute;
+  left: 14px;
+  color: var(--aa-muted);
   pointer-events: none;
-  transition: color 0.3s ease;
-  margin-left: 4px;
 }
 
-.admin-input-wrapper:focus-within > svg:first-child {
-  color: var(--brand-accent);
-  opacity: 1;
-}
-
-/* Input — flex:1, no left padding needed (icon is a flex sibling) */
 .admin-auth-input {
-  flex: 1;
-  height: 100%;
-  padding: 0 8px;
-  background: transparent;
-  border: none;
-  color: var(--text-main);
-  font-size: 14px;
+  width: 100%;
+  padding: 13px 40px 13px 42px;
+  border-radius: 13px;
+  border: 1px solid var(--aa-border);
+  background: var(--aa-bg);
+  color: var(--aa-text);
+  font-size: 0.92rem;
   outline: none;
-  min-width: 0; /* prevents flex overflow */
-}
-
-.admin-auth-input::placeholder {
-  color: var(--text-muted);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .admin-auth-input:focus {
-  outline: none;
-  box-shadow: none;
-  border: none;
-  background: transparent;
+  border-color: var(--aa-emerald);
+  background: var(--aa-surface);
+  box-shadow: 0 0 0 3px rgba(13, 59, 46, 0.1);
 }
 
-/* Password input — no extra padding needed (eye is a flex sibling) */
-.admin-auth-input--password {
-  padding-right: 4px;
-}
-
-/* Eye toggle — flex item on the right side, INSIDE the border */
 .admin-eye-toggle {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 100%;
-  background: none;
+  position: absolute;
+  right: 12px;
+  background: transparent;
   border: none;
-  border-left: none;
+  color: var(--aa-muted);
   cursor: pointer;
-  color: var(--text-muted);
-  transition: color 0.2s ease, background 0.2s ease;
-  border-radius: 0 10px 10px 0;
-  line-height: 0;
+  padding: 4px;
+  display: inline-flex;
 }
 
-.admin-eye-toggle:hover {
-  color: var(--brand-accent);
-  background: rgba(0, 112, 243, 0.06);
-}
-
-.admin-eye-toggle:focus-visible {
-  outline: 2px solid var(--brand-accent);
-  outline-offset: -2px;
-}
-
-/* ----- button ----- */
 .admin-auth-btn {
-  margin-top: 8px;
-  height: 48px; /* Shorter button */
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: 800;
-  color: white;
-  background: linear-gradient(135deg, var(--brand-accent), var(--brand-accent));
-  box-shadow: 0 8px 20px rgba(0, 112, 243, 0.15);
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-  display: flex;
+  margin-top: 4px;
+  width: 100%;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 13px;
+  border: 1px solid rgba(229, 186, 110, 0.35);
+  background: var(--aa-emerald);
+  color: #faf7f2;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 26px -14px rgba(13, 59, 46, 0.6);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
-
 
 .admin-auth-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 15px 35px rgba(0, 112, 243, 0.3);
-  filter: brightness(1.1);
+  background: var(--aa-emerald-mid);
+  transform: translateY(-1px);
 }
 
-.admin-auth-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-/* ----- footer & back button ----- */
 .admin-auth-footer {
-  margin-top: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--aa-border);
+  text-align: center;
 }
 
 .admin-auth-footer p {
-  font-size: 13px;
-  color: var(--text-muted);
-  font-weight: 500;
-  margin: 0;
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  color: var(--aa-muted);
 }
 
 .back-home-btn {
-  background: var(--bg-alt);
-  border: 1px solid var(--border-light);
-  color: var(--text-muted);
-  padding: 8px 20px;
-  border-radius: 99px;
-  font-size: 13px;
-  font-weight: 700;
+  background: transparent;
+  border: 1px solid var(--aa-border);
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--aa-text);
+  font-size: 0.8rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .back-home-btn:hover {
-  background: var(--bg-card);
-  color: var(--text-main);
-  border-color: var(--brand-accent);
-}
-
-/* Responsive */
-@media (max-width: 480px) {
-  .admin-auth-card {
-    padding: 40px 24px;
-    border-radius: 24px;
-  }
-  
-  .admin-auth-title {
-    font-size: 28px;
-  }
+  border-color: var(--aa-border-gold);
+  background: var(--aa-surface-alt);
 }

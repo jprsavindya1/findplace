@@ -18,6 +18,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+import { useLanguage } from "../context/LanguageContext";
 import axios from "axios";
 import { API_BASE_URL } from "../apiConfig";
 import "./Navbar.css";
@@ -26,6 +27,7 @@ function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
+  const { lang, setLang, t } = useLanguage();
 
   const token = localStorage.getItem("token");
   const role = localStorage.getItem("role");
@@ -101,19 +103,19 @@ function Navbar() {
               <>
                 <NavLink to="/customer" end className={navLinkClass}>
                   <Compass size={15} />
-                  <span>Explore</span>
+                  <span>{t("explore")}</span>
                 </NavLink>
                 <NavLink to="/search" className={navLinkClass}>
                   <BedDouble size={15} />
-                  <span>Stays</span>
+                  <span>{t("stays")}</span>
                 </NavLink>
                 <NavLink to="/dine" className={navLinkClass}>
                   <UtensilsCrossed size={15} />
-                  <span>Dining</span>
+                  <span>{t("dining")}</span>
                 </NavLink>
                 <NavLink to="/smart-planner" className="spatial-pill-link ai-link">
                   <Sparkles size={15} />
-                  <span>Smart Planner</span>
+                  <span>{t("smartPlanner")}</span>
                 </NavLink>
               </>
             )}
@@ -123,27 +125,27 @@ function Navbar() {
               <>
                 <NavLink to="/customer" end className={navLinkClass}>
                   <Compass size={15} />
-                  <span>Explore</span>
+                  <span>{t("explore")}</span>
                 </NavLink>
                 <NavLink to="/search" className={navLinkClass}>
                   <BedDouble size={15} />
-                  <span>Stays</span>
+                  <span>{t("stays")}</span>
                 </NavLink>
                 <NavLink to="/dine" className={navLinkClass}>
                   <UtensilsCrossed size={15} />
-                  <span>Dining</span>
+                  <span>{t("dining")}</span>
                 </NavLink>
                 <NavLink to="/customer/bookings" className={navLinkClass}>
                   <CalendarDays size={15} />
-                  <span>Bookings</span>
+                  <span>{t("bookings")}</span>
                 </NavLink>
                 <NavLink to="/customer/favorites" className={navLinkClass}>
                   <Heart size={15} />
-                  <span>Saved</span>
+                  <span>{t("saved")}</span>
                 </NavLink>
                 <NavLink to="/smart-planner" className="spatial-pill-link ai-link">
                   <Sparkles size={15} />
-                  <span>Smart Planner</span>
+                  <span>{t("smartPlanner")}</span>
                 </NavLink>
               </>
             )}
@@ -152,7 +154,7 @@ function Navbar() {
             {token && role === "owner" && (
               <NavLink to="/owner" className={navLinkClass}>
                 <LayoutDashboard size={15} />
-                <span>Owner Dashboard</span>
+                <span>{t("ownerDashboard")}</span>
               </NavLink>
             )}
 
@@ -160,13 +162,41 @@ function Navbar() {
             {token && role === "admin" && (
               <NavLink to="/admin" className={navLinkClass}>
                 <LayoutDashboard size={15} />
-                <span>Admin Dashboard</span>
+                <span>{t("adminDashboard")}</span>
               </NavLink>
             )}
           </div>
 
           {/* ================= RIGHT ACTIONS ================= */}
           <div className="spatial-nav-actions">
+            {/* TRILINGUAL SWITCHER: EN / සිං / தமி */}
+            <div className="spatial-lang-switch" role="group" aria-label="Language switcher">
+              <button
+                type="button"
+                className={`spatial-lang-btn ${lang === "en" ? "active" : ""}`}
+                onClick={() => setLang("en")}
+                title="English"
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                className={`spatial-lang-btn ${lang === "si" ? "active" : ""}`}
+                onClick={() => setLang("si")}
+                title="සිංහල"
+              >
+                සිං
+              </button>
+              <button
+                type="button"
+                className={`spatial-lang-btn ${lang === "ta" ? "active" : ""}`}
+                onClick={() => setLang("ta")}
+                title="தமிழ்"
+              >
+                தமி
+              </button>
+            </div>
+
             <button
               className="spatial-icon-btn"
               onClick={toggleTheme}
@@ -179,10 +209,10 @@ function Navbar() {
             {!token && !isAdminRoute && (
               <>
                 <NavLink to="/login" className="spatial-ghost-btn">
-                  Log in
+                  {t("login")}
                 </NavLink>
                 <NavLink to="/register" className="spatial-primary-btn">
-                  Sign up
+                  {t("signup")}
                 </NavLink>
               </>
             )}
@@ -226,7 +256,7 @@ function Navbar() {
                         className="dropdown-item"
                         onClick={() => setDropdownOpen(false)}
                       >
-                        <Settings size={15} /> Profile Settings
+                        <Settings size={15} /> {t("profileSettings")}
                       </Link>
                       {role === "customer" && (
                         <>
@@ -235,14 +265,14 @@ function Navbar() {
                             className="dropdown-item mobile-only-dropdown-item"
                             onClick={() => setDropdownOpen(false)}
                           >
-                            <CalendarDays size={15} /> My Bookings
+                            <CalendarDays size={15} /> {t("myBookings")}
                           </Link>
                           <Link
                             to="/customer/favorites"
                             className="dropdown-item mobile-only-dropdown-item"
                             onClick={() => setDropdownOpen(false)}
                           >
-                            <Heart size={15} /> Saved Places
+                            <Heart size={15} /> {t("savedPlaces")}
                           </Link>
                         </>
                       )}
@@ -250,7 +280,7 @@ function Navbar() {
                         className="dropdown-item logout-link"
                         onClick={handleLogout}
                       >
-                        <LogOut size={15} /> Logout
+                        <LogOut size={15} /> {t("logout")}
                       </button>
                     </motion.div>
                   )}
@@ -266,19 +296,19 @@ function Navbar() {
         <nav className="spatial-mobile-bottom-dock" aria-label="Mobile navigation">
           <NavLink to="/customer" end className="spatial-mob-tab">
             <Compass size={18} />
-            <span>Explore</span>
+            <span>{t("explore")}</span>
           </NavLink>
           <NavLink to="/search" className="spatial-mob-tab">
             <BedDouble size={18} />
-            <span>Stays</span>
+            <span>{t("stays")}</span>
           </NavLink>
           <NavLink to="/dine" className="spatial-mob-tab">
             <UtensilsCrossed size={18} />
-            <span>Dining</span>
+            <span>{t("dining")}</span>
           </NavLink>
           <NavLink to="/smart-planner" className="spatial-mob-tab ai-mob">
             <Sparkles size={18} />
-            <span>AI Plan</span>
+            <span>{t("aiPlan")}</span>
           </NavLink>
         </nav>
       )}

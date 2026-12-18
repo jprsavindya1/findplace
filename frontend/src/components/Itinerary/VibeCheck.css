@@ -1,10 +1,10 @@
-.vibe-modal-overlay {
+﻿.vibe-modal-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(12, 29, 23, 0.8);
   backdrop-filter: blur(8px);
   display: flex;
   justify-content: center;
@@ -14,7 +14,7 @@
 
 .vibe-modal {
   background: rgba(30, 41, 59, 0.95);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid rgba(229, 186, 110, 0.3);
   border-radius: 20px;
   width: 480px;
   max-width: 95%;
@@ -41,7 +41,7 @@
 .vibe-header h2 {
   font-size: 1.5rem;
   margin-bottom: 0.3rem;
-  color: #38bdf8;
+  color: #e5ba6e;
 }
 
 .vibe-header p {
@@ -60,7 +60,7 @@
 
 .progress-fill {
   height: 100%;
-  background: #38bdf8;
+  background: #e5ba6e;
   transition: width 0.4s ease;
 }
 
@@ -82,7 +82,7 @@
 
 /* Option Buttons - Global Style for all steps */
 .companion-btn, .option-btn {
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(12, 29, 23, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 16px;
   padding: 1.2rem 1rem;
@@ -111,17 +111,17 @@
 }
 
 .companion-btn:hover, .option-btn:hover {
-  background: rgba(56, 189, 248, 0.05);
-  border-color: rgba(56, 189, 248, 0.3);
+  background: rgba(229, 186, 110, 0.05);
+  border-color: rgba(229, 186, 110, 0.3);
   color: #fff;
   transform: translateY(-3px);
 }
 
 .companion-btn.active, .option-btn.active {
-  background: rgba(56, 189, 248, 0.1);
-  border-color: #38bdf8;
-  color: #38bdf8;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+  background: rgba(229, 186, 110, 0.1);
+  border-color: #e5ba6e;
+  color: #e5ba6e;
+  box-shadow: 0 0 20px rgba(229, 186, 110, 0.15);
 }
 
 /* Luxury Toggle Grid */
@@ -129,7 +129,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(12, 29, 23, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 16px;
   padding: 1rem;
@@ -157,7 +157,7 @@
 }
 
 .budget-card {
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(12, 29, 23, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 16px;
   padding: 1.2rem;
@@ -195,7 +195,7 @@
 
 .budget-price {
   font-size: 0.9rem;
-  color: #38bdf8;
+  color: #e5ba6e;
   font-weight: 600;
 }
 
@@ -210,9 +210,9 @@
 }
 
 .budget-card.active {
-  background: rgba(56, 189, 248, 0.08);
-  border-color: #38bdf8;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+  background: rgba(229, 186, 110, 0.08);
+  border-color: #e5ba6e;
+  box-shadow: 0 0 20px rgba(229, 186, 110, 0.1);
 }
 
 /* Counters - Alignment Fixed */
@@ -223,7 +223,7 @@
   justify-content: center !important;
   gap: 2rem !important;
   padding: 1.1rem;
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(12, 29, 23, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 16px;
   margin-bottom: 1.5rem;
@@ -232,23 +232,23 @@
 }
 
 .counter-btn {
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: rgba(229, 186, 110, 0.1);
+  border: 1px solid rgba(229, 186, 110, 0.2);
   border-radius: 12px;
   width: 44px;
   height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #38bdf8;
+  color: #e5ba6e;
   cursor: pointer;
   transition: 0.3s;
   flex-shrink: 0;
 }
 
 .counter-btn:hover {
-  background: #38bdf8;
-  color: #0f172a;
+  background: #e5ba6e;
+  color: #0c1d17;
 }
 
 .counter-display {
@@ -273,13 +273,13 @@
   left: 1rem;
   top: 50%;
   transform: translateY(-50%);
-  color: #38bdf8;
+  color: #e5ba6e;
 }
 
 .vibe-text-input {
   width: 100%;
   padding: 1.1rem 1.1rem 1.1rem 3.2rem;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(12, 29, 23, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 12px;
   color: #fff;
@@ -289,8 +289,8 @@
 
 .vibe-text-input:focus {
   outline: none;
-  border-color: #38bdf8;
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
+  border-color: #e5ba6e;
+  box-shadow: 0 0 15px rgba(229, 186, 110, 0.15);
 }
 
 /* Toggles */
@@ -298,7 +298,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(12, 29, 23, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 16px;
   padding: 1.2rem;
@@ -337,7 +337,7 @@
 }
 
 input:checked + .slider {
-  background-color: #38bdf8;
+  background-color: #e5ba6e;
 }
 
 input:checked + .slider:before {
@@ -364,8 +364,8 @@ input:checked + .slider:before {
 }
 
 .primary-btn, .generate-btn {
-  background: #38bdf8;
-  color: #0f172a;
+  background: #e5ba6e;
+  color: #0c1d17;
   border: none;
   padding: 0.8rem 2.2rem;
   border-radius: 12px;
@@ -375,9 +375,9 @@ input:checked + .slider:before {
 }
 
 .generate-btn {
-  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  background: linear-gradient(135deg, #e5ba6e, #18a37a);
   color: white;
-  box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+  box-shadow: 0 10px 20px rgba(229, 186, 110, 0.2);
 }
 
 .secondary-btn {

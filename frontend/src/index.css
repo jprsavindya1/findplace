@@ -52,6 +52,8 @@
 body {
   margin: 0;
   font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--bg-main);
@@ -62,9 +64,14 @@ body {
   max-width: 100%;
 }
 
+button, input, select, textarea {
+  font-family: inherit;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 code {

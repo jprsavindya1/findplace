@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
@@ -132,15 +132,15 @@ function PlaceCard({ place, isFavoriteView, onFavoriteToggle, isRecentlyViewed, 
 
         <div className="place-details-list">
           <div className="detail-item">
-            <MapPin size={14} color="#003580" />
+            <MapPin size={14} color="#0d3b2e" />
             <span>{place.location}</span>
           </div>
           <div className="detail-item">
-            <Users size={14} color="#003580" />
+            <Users size={14} color="#0d3b2e" />
             <span>Perfect for families & couples</span>
           </div>
           <div className="detail-item">
-            <Check size={14} color="#003580" />
+            <Check size={14} color="#0d3b2e" />
             <span>Top Rated Destination</span>
           </div>
         </div>

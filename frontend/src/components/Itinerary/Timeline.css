@@ -1,4 +1,4 @@
-.timeline-container {
+﻿.timeline-container {
   display: flex;
   flex-direction: column;
   color: #e2e8f0;
@@ -43,7 +43,7 @@
 }
 
 .date-box:hover {
-  background: rgba(56, 189, 248, 0.1);
+  background: rgba(229, 186, 110, 0.1);
 }
 
 .date-box.active {
@@ -130,7 +130,7 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: rgba(56, 189, 248, 0.2);
+  background: rgba(229, 186, 110, 0.2);
   z-index: 1;
 }
 
@@ -144,7 +144,7 @@
 
 /* Event Cards glowing glassmorphism */
 .event-card {
-  background: linear-gradient(145deg, rgba(30, 41, 59, 0.4), rgba(15, 23, 42, 0.8));
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.4), rgba(12, 29, 23, 0.8));
   backdrop-filter: blur(10px);
   border-radius: 16px;
   display: flex;
@@ -158,8 +158,8 @@
 }
 
 .event-card.glow-cyan {
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.1) inset;
+  border: 1px solid rgba(229, 186, 110, 0.4);
+  box-shadow: 0 0 15px rgba(229, 186, 110, 0.1) inset;
 }
 
 .event-card.glow-gold {
@@ -179,8 +179,8 @@
 }
 
 .event-card.glow-cyan::after {
-  background: #38bdf8;
-  box-shadow: 0 -2px 10px #38bdf8;
+  background: #e5ba6e;
+  box-shadow: 0 -2px 10px #e5ba6e;
 }
 
 .event-card.glow-gold::after {
@@ -280,7 +280,7 @@
 
 .btn-primary {
   background: #facc15;
-  color: #0f172a;
+  color: #0c1d17;
   border: none;
   font-weight: 600;
   padding: 0.4rem 1rem;
@@ -317,8 +317,8 @@
 
 /* Transport Pill */
 .transport-pill {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: rgba(12, 29, 23, 0.7);
+  border: 1px solid rgba(229, 186, 110, 0.2);
   border-radius: 20px;
   padding: 0.4rem 1rem;
   display: flex;
@@ -332,8 +332,8 @@
 }
 
 .transport-pill:hover {
-  background: rgba(56, 189, 248, 0.1);
-  color: #38bdf8;
+  background: rgba(229, 186, 110, 0.1);
+  color: #e5ba6e;
 }
 
 .arrow-icon {

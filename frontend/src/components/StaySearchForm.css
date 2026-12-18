@@ -6,13 +6,20 @@
 
 .stay-search-box {
   display: flex;
-  background: var(--bg-card);
+  background: rgba(255, 252, 246, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-radius: 20px;
-  padding: 12px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  padding: 10px 10px 10px 14px;
+  box-shadow: 0 24px 52px -18px rgba(8, 22, 17, 0.45);
   align-items: center;
   gap: 0;
-  border: 1px solid var(--border-light);
+  border: 1px solid rgba(229, 186, 110, 0.45);
+}
+
+[data-theme="dark"] .stay-search-box {
+  background: rgba(14, 30, 24, 0.94);
+  border-color: rgba(229, 186, 110, 0.3);
 }
 
 .search-group {
@@ -126,38 +133,43 @@
 
 /* Button */
 .stay-search-btn {
-  background: var(--brand-accent);
-  color: white;
-  border: none;
-  padding: 18px 35px;
+  background: #0d3b2e;
+  color: #faf7f2;
+  border: 1px solid rgba(229, 186, 110, 0.38);
+  padding: 16px 28px;
   border-radius: 14px;
-  font-size: 1rem;
-  font-weight: 800;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   cursor: pointer;
   margin-left: 10px;
-  transition: all 0.3s ease;
-  box-shadow: 0 5px 15px rgba(0, 112, 243, 0.2);
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  box-shadow: 0 12px 24px -10px rgba(13, 59, 46, 0.55);
 }
 
 .stay-search-btn:hover {
-  background: var(--brand-accent);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 112, 243, 0.3);
-  filter: brightness(1.1);
+  background: #145c47;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 28px -10px rgba(13, 59, 46, 0.65);
 }
 
 /* Responsive */
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .stay-search-box {
     flex-direction: column;
     padding: 12px;
-    gap: 8px;
-    border-radius: 24px;
-    width: 90%;
+    gap: 6px;
+    border-radius: 20px;
+    width: 100%;
     margin: 0 auto;
+  }
+  .search-group {
+    width: 100%;
+    padding: 10px 12px;
   }
 .search-group:not(:last-of-type) {
     border-right: none !important;

@@ -1,6 +1,6 @@
-/* =========================================================
+﻿/* =========================================================
    DASHBOARD – LUNA PALETTE
-   #006CE4 | #003580 | #006CE4 | #E9ECEF | #F8F9FA
+   #0d5c46 | #0d3b2e | #0d5c46 | #E9ECEF | #F8F9FA
    NOTE: danger button stays RED
 ========================================================= */
 
@@ -115,7 +115,7 @@
 .btn.owner {
   background: var(--brand-accent);
   color: #ffffff;
-  box-shadow: 0 10px 18px rgba(0, 112, 243, 0.16);
+  box-shadow: 0 10px 18px rgba(13, 92, 70, 0.16);
 }
 
 /* Customer */
@@ -181,5 +181,5 @@
 .place-form textarea:focus {
   border-color: var(--brand-accent);
   background: var(--bg-card);
-  box-shadow: 0 0 0 4px rgba(0, 112, 243, 0.15);
+  box-shadow: 0 0 0 4px rgba(13, 92, 70, 0.15);
 }

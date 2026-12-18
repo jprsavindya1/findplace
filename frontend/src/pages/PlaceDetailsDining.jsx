@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   MapPin, Star, Check, FileText, Users, Heart, Clock, User, 
@@ -352,7 +352,7 @@ const PlaceDetailsDining = ({
               <div id="review-form-section" className="pd-section" style={{ marginTop: '40px', borderTop: '1px solid #e2e8f0', paddingTop: '40px' }}>
                 <h2 className="pd-section-title" style={{ marginBottom: '24px', fontSize: '1.6rem' }}>Share Your Experience</h2>
                 {token ? (
-                  <form onSubmit={handleAddReview} className="pd-form" style={{ background: 'rgba(255,255,255,0.4)', padding: '24px', borderRadius: '24px', border: '1px solid rgba(0, 53, 128, 0.1)', backdropFilter: 'blur(10px)', maxWidth: '100%' }}>
+                  <form onSubmit={handleAddReview} className="pd-form" style={{ background: 'rgba(255,255,255,0.4)', padding: '24px', borderRadius: '24px', border: '1px solid rgba(13, 59, 46, 0.1)', backdropFilter: 'blur(10px)', maxWidth: '100%' }}>
                     <div className="pd-input-group">
                       <label className="pd-label">Your Rating</label>
                       <div className="pd-stars-picker" style={{ display: 'flex', gap: '8px', padding: '12px', background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
@@ -380,14 +380,14 @@ const PlaceDetailsDining = ({
                       ></textarea>
                     </div>
 
-                    <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type="submit" className="pd-btn-submit" disabled={isPostingReview} style={{ width: '100%', background: '#003580' }}>
+                    <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type="submit" className="pd-btn-submit" disabled={isPostingReview} style={{ width: '100%', background: '#0d3b2e' }}>
                       {isPostingReview ? "Posting..." : "Post Review"}
                     </motion.button>
                   </form>
                 ) : (
-                  <div style={{ textAlign: 'center', padding: '40px', background: 'rgba(255,255,255,0.4)', borderRadius: '24px', border: '1px solid rgba(0, 53, 128, 0.1)', backdropFilter: 'blur(10px)' }}>
+                  <div style={{ textAlign: 'center', padding: '40px', background: 'rgba(255,255,255,0.4)', borderRadius: '24px', border: '1px solid rgba(13, 59, 46, 0.1)', backdropFilter: 'blur(10px)' }}>
                     <p style={{ color: '#64748b', fontSize: '0.95rem', marginBottom: '20px' }}>Been here before? Login to share your host experience.</p>
-                    <button className="pd-btn-submit" onClick={() => navigate("/login", { state: { from: location.pathname } })} style={{ background: '#003580' }}>
+                    <button className="pd-btn-submit" onClick={() => navigate("/login", { state: { from: location.pathname } })} style={{ background: '#0d3b2e' }}>
                       Login to Review
                     </button>
                   </div>
@@ -529,9 +529,9 @@ const PlaceDetailsDining = ({
                                   style={{
                                     padding: '10px 4px',
                                     borderRadius: '12px',
-                                    border: isActive ? '2px solid #003580' : '1px solid #e2e8f0',
-                                    background: isActive ? '#00358010' : 'white',
-                                    color: isActive ? '#003580' : '#1e293b',
+                                    border: isActive ? '2px solid #0d3b2e' : '1px solid #e2e8f0',
+                                    background: isActive ? '#0d3b2e10' : 'white',
+                                    color: isActive ? '#0d3b2e' : '#1e293b',
                                     fontSize: '0.85rem',
                                     fontWeight: isActive ? '800' : '500',
                                     cursor: 'pointer',
@@ -557,7 +557,7 @@ const PlaceDetailsDining = ({
                            <Clock size={12} /> +15m Buffer included
                          </span>
                          {resTime && (
-                           <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#003580' }}>
+                           <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#0d3b2e' }}>
                              Expected checkout: {getEndTime()}
                            </span>
                          )}
@@ -606,9 +606,9 @@ const PlaceDetailsDining = ({
                            marginTop: '10px',
                            display: 'flex',
                            alignItems: 'center',
-                           background: resTables.length > 0 ? '#10b98110' : '#00358005',
-                           border: resTables.length > 0 ? '1px solid #10b98160' : '1px dashed #00358040',
-                           color: resTables.length > 0 ? '#10b981' : '#003580',
+                           background: resTables.length > 0 ? '#10b98110' : '#0d3b2e05',
+                           border: resTables.length > 0 ? '1px solid #10b98160' : '1px dashed #0d3b2e40',
+                           color: resTables.length > 0 ? '#10b981' : '#0d3b2e',
                            cursor: 'pointer',
                            fontWeight: '800'
                         }}
@@ -637,7 +637,7 @@ const PlaceDetailsDining = ({
                         style={{
                           position: 'fixed',
                           inset: 0,
-                          background: 'rgba(0, 53, 128, 0.4)',
+                          background: 'rgba(13, 59, 46, 0.4)',
                           backdropFilter: 'blur(10px)',
                           zIndex: 2000,
                           display: 'flex',
@@ -709,8 +709,8 @@ const PlaceDetailsDining = ({
                                       style={{
                                         padding: '20px',
                                         borderRadius: '20px',
-                                        border: `2px solid ${isSelected ? '#003580' : isOccupied ? '#ef4444' : '#e2e8f0'}`,
-                                        background: isSelected ? 'rgba(0, 53, 128, 0.05)' : isOccupied ? 'rgba(239, 68, 68, 0.05)' : 'white',
+                                        border: `2px solid ${isSelected ? '#0d3b2e' : isOccupied ? '#ef4444' : '#e2e8f0'}`,
+                                        background: isSelected ? 'rgba(13, 59, 46, 0.05)' : isOccupied ? 'rgba(239, 68, 68, 0.05)' : 'white',
                                         cursor: isOccupied ? 'not-allowed' : 'pointer',
                                         opacity: isOccupied ? 0.6 : 1,
                                         transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
@@ -718,7 +718,7 @@ const PlaceDetailsDining = ({
                                         flexDirection: 'column',
                                         gap: '12px',
                                         position: 'relative',
-                                        boxShadow: isSelected ? '0 10px 15px -3px rgba(0, 53, 128, 0.1)' : '0 4px 6px -1px rgba(0,0,0,0.05)'
+                                        boxShadow: isSelected ? '0 10px 15px -3px rgba(13, 59, 46, 0.1)' : '0 4px 6px -1px rgba(0,0,0,0.05)'
                                       }}
                                     >
                                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -727,7 +727,7 @@ const PlaceDetailsDining = ({
                                           <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>{table.table_type}</span>
                                         </div>
                                         {isSelected ? (
-                                          <div style={{ background: '#003580', borderRadius: '50%', padding: '4px', display: 'flex' }}>
+                                          <div style={{ background: '#0d3b2e', borderRadius: '50%', padding: '4px', display: 'flex' }}>
                                             <Check size={16} color="white" strokeWidth={3} />
                                           </div>
                                         ) : isOccupied ? (
@@ -777,7 +777,7 @@ const PlaceDetailsDining = ({
                                  flex: resTables.length > 0 ? '0 0 200px' : '1', 
                                  padding: '16px', 
                                  borderRadius: '16px', 
-                                 background: '#003580', 
+                                 background: '#0d3b2e', 
                                  color: 'white', 
                                  border: 'none', 
                                  fontWeight: '800', 
@@ -797,7 +797,7 @@ const PlaceDetailsDining = ({
                   <div className="res-preorder-section">
                     <div className="preorder-header" onClick={() => setWantsPreOrder(!wantsPreOrder)}>
                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                         <Check size={16} color={wantsPreOrder ? "#003580" : "#cbd5e1"} />
+                         <Check size={16} color={wantsPreOrder ? "#0d3b2e" : "#cbd5e1"} />
                          <span style={{ fontWeight: 800, fontSize: '0.9rem', color: '#262626' }}>Pre-order Food?</span>
                        </div>
                     </div>
@@ -808,7 +808,7 @@ const PlaceDetailsDining = ({
                            if (itemsInCat.length === 0) return null;
                            return (
                              <div key={cat} className="preorder-cat-group" style={{ marginBottom: '16px' }}>
-                               <h5 style={{ fontSize: '0.75rem', fontWeight: '800', color: '#003580', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '8px', paddingLeft: '4px', borderLeft: '3px solid #003580' }}>
+                               <h5 style={{ fontSize: '0.75rem', fontWeight: '800', color: '#0d3b2e', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '8px', paddingLeft: '4px', borderLeft: '3px solid #0d3b2e' }}>
                                  {cat}
                                </h5>
                                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -838,7 +838,7 @@ const PlaceDetailsDining = ({
                     {wantsPreOrder && totalPreOrderPrice > 0 && (
                       <div style={{ padding: '16px 20px', borderTop: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f8fafc' }}>
                         <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#64748b' }}>Pre-order Total:</span>
-                        <span style={{ fontWeight: 800, fontSize: '1.1rem', color: '#003580' }}>LKR {totalPreOrderPrice.toLocaleString()}</span>
+                        <span style={{ fontWeight: 800, fontSize: '1.1rem', color: '#0d3b2e' }}>LKR {totalPreOrderPrice.toLocaleString()}</span>
                       </div>
                     )}
                   </div>

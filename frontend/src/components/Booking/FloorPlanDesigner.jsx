@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+﻿import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Plus, Save, Trash2, Undo2, RotateCcw, 
@@ -51,7 +51,7 @@ const IconVIP = ({ color }) => (
 );
 
 const PRESETS = [
-  { id: 'small', label: 'Small', chairs: 2, capacity: 2, width: 6, height: 6, color: '#3b82f6', icon: <IconSmall color="#3b82f6" /> },
+  { id: 'small', label: 'Small', chairs: 2, capacity: 2, width: 6, height: 6, color: '#145c47', icon: <IconSmall color="#145c47" /> },
   { id: 'medium', label: 'Medium', chairs: 4, capacity: 4, width: 8, height: 6, color: '#10b981', icon: <IconMedium color="#10b981" /> },
   { id: 'large', label: 'Large', chairs: 10, capacity: 10, width: 12, height: 8, color: '#ff6b00', icon: <IconLarge color="#ff6b00" /> },
   { id: 'vip', label: 'VIP Booth', chairs: 8, capacity: 8, width: 10, height: 10, color: '#fbbf24', icon: <IconVIP color="#fbbf24" />, isVip: true },

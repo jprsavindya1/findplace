@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+﻿import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -144,7 +144,7 @@ const Profile = () => {
                 {user.profile_pic ? (
                   <img src={`${API_BASE_URL}/uploads/profiles/${user.profile_pic}`} alt="Profile" />
                 ) : (
-                  <User size={60} color="#003580" />
+                  <User size={60} color="#0d3b2e" />
                 )}
               </div>
               <label className="upload-btn">

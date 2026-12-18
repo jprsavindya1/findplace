@@ -14,10 +14,12 @@ import {
   DownloadCloud
 } from "lucide-react";
 import { API_BASE_URL } from "../apiConfig";
+import { useLanguage } from "../context/LanguageContext";
 import "./CustomerBookings.css";
 import BookingProofCard from "../components/BookingProofCard";
 
 function CustomerBookings() {
+  const { t } = useLanguage();
   const [bookings, setBookings] = useState([]);
   const [reservations, setReservations] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -75,33 +77,37 @@ function CustomerBookings() {
 
   return (
     <div className="customer-page-wrapper">
-      <motion.div className="luna-blob blob-1" animate={{ scale: [1, 1.1, 1], opacity: [0.15, 0.2, 0.15] }} transition={{ duration: 10, repeat: Infinity }} />
-      <motion.div className="luna-blob blob-2" animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.15, 0.1] }} transition={{ duration: 15, repeat: Infinity, delay: 2 }} />
-
       <div className="cb-page">
-        <motion.div 
-          className="cb-header"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <h2>My <span className="text-gradient">Bookings</span></h2>
-          <p>Manage your stays and dining experiences in one premium place.</p>
-        </motion.div>
+        <div className="cb-top-bar">
+          <motion.div
+            className="cb-header"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <span className="cb-eyebrow">{t("bookingsEyebrow")}</span>
+            <h2>
+              {t("myBookingsPre")} <em className="cb-serif-italic">{t("myBookingsItalic")}</em>
+            </h2>
+            <p>{t("myBookingsSub")}</p>
+          </motion.div>
 
-        {/* TABS */}
-        <div className="cb-tabs">
-           <button 
-            className={`tab-btn ${activeTab === 'stays' ? 'active' : ''}`}
-            onClick={() => setActiveTab('stays')}
-           >
-              <Bed size={18} /> Stays ({bookings.length})
-           </button>
-           <button 
-            className={`tab-btn ${activeTab === 'dining' ? 'active' : ''}`}
-            onClick={() => setActiveTab('dining')}
-           >
-              <Utensils size={18} /> Dining ({reservations.length})
-           </button>
+          {/* SEGMENTED TABS */}
+          <div className="cb-tabs">
+            <button
+              className={`tab-btn ${activeTab === "stays" ? "active" : ""}`}
+              onClick={() => setActiveTab("stays")}
+            >
+              <Bed size={16} />
+              <span>{t("stays")} ({bookings.length})</span>
+            </button>
+            <button
+              className={`tab-btn ${activeTab === "dining" ? "active" : ""}`}
+              onClick={() => setActiveTab("dining")}
+            >
+              <Utensils size={16} />
+              <span>{t("dining")} ({reservations.length})</span>
+            </button>
+          </div>
         </div>
 
         {loading ? (
@@ -144,13 +150,21 @@ function CustomerBookings() {
                       transition={{ delay: idx * 0.05 }}
                     >
                         <td>
-                          <div className="place-name">{item.place_name}</div>
-                          <div className="place-meta">
-                            {activeTab === 'stays' ? <Bed size={12} /> : <Utensils size={12} />}
-                            {activeTab === 'stays' ? (item.room_name || 'Standard Room') : `Table ${item.table_no || 'TBA'} • ${item.people_count} Guests`}
-                          </div>
-                          <div className="booking-id">
-                            {item.order_id}
+                          <div className="cb-place-cell">
+                            <div className="cb-place-icon" aria-hidden="true">
+                              {activeTab === 'stays' ? <Bed size={17} /> : <Utensils size={17} />}
+                            </div>
+                            <div>
+                              <div className="place-name">{item.place_name}</div>
+                              <div className="cb-meta-row">
+                                <span className="place-meta">
+                                  {activeTab === 'stays'
+                                    ? (item.room_name || 'Standard Room')
+                                    : `Table ${item.table_no || 'TBA'} • ${item.people_count} Guests`}
+                                </span>
+                                <span className="booking-id">{item.order_id}</span>
+                              </div>
+                            </div>
                           </div>
                         </td>
                         <td>

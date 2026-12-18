@@ -82,9 +82,10 @@
 /* Sections */
 .filter-section {
   background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: 12px;
+  border: 1px solid rgba(200, 146, 58, 0.2);
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 12px 28px -20px rgba(13, 59, 46, 0.16);
 }
 
 .section-header {
@@ -180,6 +181,7 @@
 
 .price-input-group {
   flex: 1;
+  min-width: 0;
 }
 
 .price-input-group label {
@@ -191,9 +193,10 @@
 
 .price-input-group input {
   width: 100%;
-  padding: 8px 12px;
+  box-sizing: border-box;
+  padding: 8px 10px;
   border: 1px solid var(--border-light);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--bg-main);
   font-size: 0.85rem;
   font-weight: 600;

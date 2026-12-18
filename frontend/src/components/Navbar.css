@@ -194,6 +194,55 @@
   flex-shrink: 0;
 }
 
+.spatial-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(13, 59, 46, 0.06);
+  border: 1px solid rgba(200, 146, 58, 0.24);
+}
+
+.spatial-lang-btn {
+  border: none;
+  background: transparent;
+  color: #4f5e57;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1;
+  transition: all 0.2s ease;
+}
+
+.spatial-lang-btn:hover:not(.active) {
+  color: #0d3b2e;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.spatial-lang-btn.active {
+  background: #0d3b2e;
+  color: #faf7f2;
+  box-shadow: 0 4px 10px -3px rgba(13, 59, 46, 0.45);
+}
+
+[data-theme="dark"] .spatial-lang-switch {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(224, 180, 98, 0.2);
+}
+
+[data-theme="dark"] .spatial-lang-btn {
+  color: #9fb0a8;
+}
+
+[data-theme="dark"] .spatial-lang-btn.active {
+  background: #18a37a;
+  color: #07110e;
+}
+
 .spatial-icon-btn {
   width: 38px;
   height: 38px;

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion } from "framer-motion";
 import { 
   MapPin, Star, Check, Users, Bed, Calendar, Phone, FileText, 
@@ -640,9 +640,9 @@ const PlaceDetailsStay = ({
                       </motion.button>
                     </form>
                   ) : (
-                    <div style={{ textAlign: 'center', padding: '24px', background: 'rgba(0,0,0,0.03)', borderRadius: '20px', border: '1px solid rgba(0, 53, 128, 0.05)' }}>
+                    <div style={{ textAlign: 'center', padding: '24px', background: 'rgba(0,0,0,0.03)', borderRadius: '20px', border: '1px solid rgba(13, 59, 46, 0.05)' }}>
                       <p style={{ color: '#64748b', fontSize: '0.85rem', marginBottom: '16px' }}>Login to share your stay experience.</p>
-                      <button className="pd-btn-submit" onClick={() => navigate("/login", { state: { from: location.pathname } })} style={{ background: '#003580', padding: '12px', borderRadius: '12px' }}>Login</button>
+                      <button className="pd-btn-submit" onClick={() => navigate("/login", { state: { from: location.pathname } })} style={{ background: '#0d3b2e', padding: '12px', borderRadius: '12px' }}>Login</button>
                     </div>
                   )}
                 </div>

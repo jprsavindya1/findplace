@@ -1,4 +1,4 @@
-.payment-overlay {
+﻿.payment-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -201,7 +201,7 @@
 /* Pay Button */
 .pay-btn {
   margin-top: 5px;
-  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  background: linear-gradient(90deg, #0d5c46, #145c47);
   border: none;
   padding: 10px; /* Reduced from 12 */
   border-radius: 8px;
@@ -214,13 +214,13 @@
   justify-content: center;
   gap: 6px;
   transition: all 0.3s;
-  box-shadow: 0 6px 12px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 6px 12px rgba(13, 92, 70, 0.3);
 }
 
 .pay-btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.1);
-  box-shadow: 0 15px 25px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 15px 25px rgba(13, 92, 70, 0.4);
 }
 
 /* Footer Section */

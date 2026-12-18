@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+﻿import React, { useEffect, useState, useMemo } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, PieChart, Pie, Cell } from 'recharts';
@@ -174,7 +174,7 @@ const OwnerRevenue = ({ filterPlaceId = "ALL", places = [] }) => {
     // Time Based Pie Chart Data
     const timeStatusData = [
       { name: 'Upcoming', value: upcomingCount, color: '#10b981' }, // emerald
-      { name: 'Ongoing', value: ongoingCount, color: '#3b82f6' }, // blue
+      { name: 'Ongoing', value: ongoingCount, color: '#145c47' }, // blue
       { name: 'Completed', value: completedCount, color: '#ef4444' } // red
     ].filter(s => s.value > 0);
 

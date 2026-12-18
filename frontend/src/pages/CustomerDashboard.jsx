@@ -18,6 +18,7 @@ import {
   Award,
 } from "lucide-react";
 import { API_BASE_URL } from "../apiConfig";
+import { useLanguage } from "../context/LanguageContext";
 import "./CustomerDashboard.css";
 import Footer from "../components/Footer";
 
@@ -282,6 +283,7 @@ const KNOWN_DISTRICTS = [
 
 function CustomerDashboard() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const token = localStorage.getItem("token");
 
   const [userName, setUserName] = useState(localStorage.getItem("userName") || "Guest");
@@ -603,13 +605,12 @@ function CustomerDashboard() {
                   </div>
 
                   <h1 className="slp-hero-title">
-                    Experience the <em className="slp-serif-italic">Soul</em> of
-                    <span className="slp-hero-accent">Sri Lanka.</span>
+                    {t("heroTitlePre")} <em className="slp-serif-italic">{t("heroTitleItalic")}</em>{" "}
+                    <span className="slp-hero-accent">{t("heroTitlePost")}</span>
                   </h1>
 
                   <p className="slp-hero-subtitle">
-                    Handpicked coastal villas, misty tea-estate cabanas, heritage Ceylon dining,
-                    and AI-crafted journeys — verified for truly unforgettable hospitality.
+                    {t("heroSubtitle")}
                   </p>
 
                   {/* Ceylon Glass Command Dock */}
@@ -623,7 +624,7 @@ function CustomerDashboard() {
                         onClick={() => setSearchMode("stays")}
                       >
                         <BedDouble size={14} />
-                        <span>Stays</span>
+                        <span>{t("stays")}</span>
                       </button>
                       <button
                         type="button"
@@ -633,7 +634,7 @@ function CustomerDashboard() {
                         onClick={() => setSearchMode("dining")}
                       >
                         <UtensilsCrossed size={14} />
-                        <span>Dining</span>
+                        <span>{t("dining")}</span>
                       </button>
                       <button
                         type="button"
@@ -643,7 +644,7 @@ function CustomerDashboard() {
                         onClick={() => setSearchMode("ai")}
                       >
                         <Sparkles size={14} />
-                        <span>AI Trip</span>
+                        <span>{t("searchAi")}</span>
                       </button>
                     </div>
 
@@ -659,7 +660,7 @@ function CustomerDashboard() {
                         />
                       </div>
                       <button type="submit" className="slp-search-submit">
-                        <span>{searchMode === "ai" ? "Plan ✨" : "Explore"}</span>
+                        <span>{searchMode === "ai" ? `${t("planBtn")} ✨` : t("exploreBtn")}</span>
                         <ArrowRight size={15} />
                       </button>
                     </form>
@@ -870,13 +871,13 @@ function CustomerDashboard() {
             <div className="slp-section-head">
               <div>
                 <span className="slp-eyebrow">
-                  <CeylonLotusIcon size={13} /> SIGNATURE HOSPITALITY
+                  <CeylonLotusIcon size={13} /> {t("choosePortalEyebrow")}
                 </span>
                 <h2 className="slp-section-title">
-                  Choose Your <em className="slp-serif-italic">Portal</em>
+                  {t("choosePortalPre")} <em className="slp-serif-italic">{t("choosePortalItalic")}</em>
                 </h2>
                 <p className="slp-section-sub">
-                  Walk through rooms in 360° VR or select your exact oceanfront table on a live 2D floor plan
+                  {t("choosePortalSub")}
                 </p>
               </div>
             </div>
@@ -885,31 +886,46 @@ function CustomerDashboard() {
               {/* STAYS PORTAL */}
               <motion.div
                 className="slp-portal-card"
-                whileHover={{ y: -5 }}
+                whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 260, damping: 24 }}
                 onClick={() => navigate("/search")}
               >
                 <img
-                  src="/explore/stays_hero_premium.png"
+                  src="/explore/stays_portal_ceylon.jpg"
                   alt="Luxury Stays"
                   className="slp-portal-img"
-                  style={{ objectPosition: "center 48%" }}
+                  style={{ objectPosition: "center 52%" }}
                 />
                 <div className="slp-portal-overlay" />
+                <div className="slp-portal-inner-frame" aria-hidden="true" />
 
                 <div className="slp-portal-top">
                   <span className="slp-portal-feature-pill">
                     <Eye size={13} />
                     <span>360° Virtual Tour</span>
                   </span>
+                  <span className="slp-portal-badge-tag">VR READY</span>
                 </div>
 
                 <div className="slp-portal-bottom">
-                  <span className="slp-portal-kicker">STAYS COLLECTION</span>
-                  <h3 className="slp-portal-heading">Find Your Perfect Sanctuary</h3>
-                  <div className="slp-portal-cta-bar">
-                    <span>Book a Stay</span>
-                    <ArrowUpRight size={16} />
+                  <div className="slp-portal-kicker-row">
+                    <span className="slp-portal-kicker-line" aria-hidden="true" />
+                    <span className="slp-portal-kicker">{t("staysCollection")}</span>
+                  </div>
+                  <h3 className="slp-portal-heading">
+                    {t("staysHeadingPre")} <em className="slp-portal-serif">{t("staysHeadingItalic")}</em>
+                  </h3>
+                  <p className="slp-portal-desc">
+                    {t("staysDesc")}
+                  </p>
+                  <div className="slp-portal-footer">
+                    <span className="slp-portal-cta-btn">
+                      <span>{t("bookStay")}</span>
+                      <span className="slp-portal-cta-arrow">
+                        <ArrowUpRight size={15} />
+                      </span>
+                    </span>
+                    <span className="slp-portal-meta">{t("instantConfirm")}</span>
                   </div>
                 </div>
               </motion.div>
@@ -917,31 +933,46 @@ function CustomerDashboard() {
               {/* DINING PORTAL */}
               <motion.div
                 className="slp-portal-card"
-                whileHover={{ y: -5 }}
+                whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 260, damping: 24 }}
                 onClick={() => navigate("/dine")}
               >
                 <img
-                  src="/explore/dining_hero_premium.png"
+                  src="/explore/dining_portal_ceylon.jpg"
                   alt="Culinary Wonders"
                   className="slp-portal-img"
-                  style={{ objectPosition: "center 42%" }}
+                  style={{ objectPosition: "center 48%" }}
                 />
                 <div className="slp-portal-overlay" />
+                <div className="slp-portal-inner-frame" aria-hidden="true" />
 
                 <div className="slp-portal-top">
                   <span className="slp-portal-feature-pill">
                     <LayoutGrid size={13} />
                     <span>2D Table Floor Plan</span>
                   </span>
+                  <span className="slp-portal-badge-tag">LIVE FLOOR PLAN</span>
                 </div>
 
                 <div className="slp-portal-bottom">
-                  <span className="slp-portal-kicker">DINING COLLECTION</span>
-                  <h3 className="slp-portal-heading">Savor Culinary Wonders</h3>
-                  <div className="slp-portal-cta-bar">
-                    <span>Reserve a Table</span>
-                    <ArrowUpRight size={16} />
+                  <div className="slp-portal-kicker-row">
+                    <span className="slp-portal-kicker-line" aria-hidden="true" />
+                    <span className="slp-portal-kicker">{t("diningCollection")}</span>
+                  </div>
+                  <h3 className="slp-portal-heading">
+                    {t("diningHeadingPre")} <em className="slp-portal-serif">{t("diningHeadingItalic")}</em>
+                  </h3>
+                  <p className="slp-portal-desc">
+                    {t("diningDesc")}
+                  </p>
+                  <div className="slp-portal-footer">
+                    <span className="slp-portal-cta-btn">
+                      <span>{t("reserveTable")}</span>
+                      <span className="slp-portal-cta-arrow">
+                        <ArrowUpRight size={15} />
+                      </span>
+                    </span>
+                    <span className="slp-portal-meta">{t("pickTable")}</span>
                   </div>
                 </div>
               </motion.div>
@@ -958,14 +989,14 @@ function CustomerDashboard() {
                   <Sparkles size={18} />
                 </span>
                 <div>
-                  <strong>FindPlace AI Smart Planner</strong>
+                  <strong>{t("aiPlannerTitle")}</strong>
                   <span>
-                    Weave Sri Lanka&apos;s finest stays &amp; spice-rich dining into a custom day-by-day route in seconds
+                    {t("aiPlannerSub")}
                   </span>
                 </div>
               </div>
               <button type="button" className="slp-ai-launch-btn">
-                <span>Craft My Journey</span>
+                <span>{t("craftJourney")}</span>
                 <ArrowRight size={15} />
               </button>
             </motion.div>

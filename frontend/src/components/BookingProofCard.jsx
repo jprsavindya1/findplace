@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+﻿import React, { useRef } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { motion } from "framer-motion";
 import { 
@@ -85,7 +85,7 @@ const BookingProofCard = ({ booking, onClose }) => {
         >
           {/* Decorative Outer Border */}
           <div style={{ 
-            border: isDine ? '4px double #d4af37' : '2px solid #3b82f6', 
+            border: isDine ? '4px double #d4af37' : '2px solid #145c47', 
             borderRadius: '15px', 
             padding: '30px', 
             minHeight: '260mm', 
@@ -99,8 +99,8 @@ const BookingProofCard = ({ booking, onClose }) => {
             </div>
 
             <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-              <h1 style={{ margin: '0 0 5px 0', fontSize: '42px', fontWeight: 900, color: isDine ? '#d4af37' : '#3b82f6', textTransform: 'uppercase', letterSpacing: '5px' }}>{booking.place_name}</h1>
-              <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#ffffff', textTransform: 'uppercase', letterSpacing: '3px', borderBottom: `2px solid ${isDine ? '#333' : '#3b82f6'}`, display: 'inline-block', paddingBottom: '8px' }}>Booking Confirmation</h2>
+              <h1 style={{ margin: '0 0 5px 0', fontSize: '42px', fontWeight: 900, color: isDine ? '#d4af37' : '#145c47', textTransform: 'uppercase', letterSpacing: '5px' }}>{booking.place_name}</h1>
+              <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#ffffff', textTransform: 'uppercase', letterSpacing: '3px', borderBottom: `2px solid ${isDine ? '#333' : '#145c47'}`, display: 'inline-block', paddingBottom: '8px' }}>Booking Confirmation</h2>
             </div>
 
             {/* QR Section - Redesigned for Stay as per user request */}
@@ -109,7 +109,7 @@ const BookingProofCard = ({ booking, onClose }) => {
                  background: isDine ? '#ffffff' : 'transparent', 
                  padding: isDine ? '12px' : '0', 
                  borderRadius: '15px', 
-                 border: isDine ? '2px solid #d4af37' : '4px solid #3b82f6',
+                 border: isDine ? '2px solid #d4af37' : '4px solid #145c47',
                  overflow: 'hidden',
                  display: 'flex',
                  alignItems: 'center',
@@ -129,40 +129,40 @@ const BookingProofCard = ({ booking, onClose }) => {
             </div>
 
             <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-               <div style={{ fontSize: '10px', color: isDine ? '#d4af37' : '#3b82f6', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '5px' }}>Order Confirmation ID</div>
-               <div style={{ fontSize: '32px', fontWeight: 900, color: isDine ? '#d4af37' : '#3b82f6', fontFamily: "'Inter', sans-serif, Arial", letterSpacing: '1px' }}>{orderId}</div>
+               <div style={{ fontSize: '10px', color: isDine ? '#d4af37' : '#145c47', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '5px' }}>Order Confirmation ID</div>
+               <div style={{ fontSize: '32px', fontWeight: 900, color: isDine ? '#d4af37' : '#145c47', fontFamily: "'Inter', sans-serif, Arial", letterSpacing: '1px' }}>{orderId}</div>
             </div>
 
             {/* Details Grid (2x2) */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '25px' }}>
-               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#3b82f6'}` }}>
-                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#3b82f6', marginBottom: '4px', textTransform: 'uppercase' }}>PROPERTY</div>
+               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#145c47'}` }}>
+                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#145c47', marginBottom: '4px', textTransform: 'uppercase' }}>PROPERTY</div>
                   <div style={{ fontSize: '15px', fontWeight: 700, color: '#ffffff' }}>{booking.place_name}</div>
                </div>
-               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#3b82f6'}` }}>
-                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#3b82f6', marginBottom: '4px', textTransform: 'uppercase' }}>BOOKING TYPE</div>
+               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#145c47'}` }}>
+                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#145c47', marginBottom: '4px', textTransform: 'uppercase' }}>BOOKING TYPE</div>
                   <div style={{ fontSize: '15px', fontWeight: 700, color: isDine ? '#d4af37' : '#ffffff' }}>
                     {isDine ? "Dining Reservation" : (booking.room_name || "Accommodation Stays")}
                   </div>
                </div>
-               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#3b82f6'}` }}>
-                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#3b82f6', marginBottom: '4px', textTransform: 'uppercase' }}>RESERVATION DATE</div>
+               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#145c47'}` }}>
+                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#145c47', marginBottom: '4px', textTransform: 'uppercase' }}>RESERVATION DATE</div>
                   <div style={{ fontSize: '15px', fontWeight: 700, color: '#ffffff', fontFamily: "'Inter', sans-serif, Arial" }}>{new Date(booking.res_date || booking.check_in).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
                </div>
-               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#3b82f6'}` }}>
-                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#3b82f6', marginBottom: '4px', textTransform: 'uppercase' }}>ARRIVAL TIME</div>
+               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#145c47'}` }}>
+                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#145c47', marginBottom: '4px', textTransform: 'uppercase' }}>ARRIVAL TIME</div>
                   <div style={{ fontSize: '15px', fontWeight: 700, color: '#ffffff', fontFamily: "'Inter', sans-serif, Arial" }}>{isDine ? (booking.res_time ? booking.res_time.slice(0, 5) : "TBD") : "Check-in after 2PM"}</div>
                </div>
             </div>
 
             {/* Guest Details Section (NEW) */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '25px' }}>
-               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#3b82f6'}` }}>
-                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#3b82f6', marginBottom: '4px', textTransform: 'uppercase' }}>GUEST NAME</div>
+               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#145c47'}` }}>
+                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#145c47', marginBottom: '4px', textTransform: 'uppercase' }}>GUEST NAME</div>
                   <div style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff' }}>{booking.full_name || booking.customer_name || 'Guest'}</div>
                </div>
-               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#3b82f6'}` }}>
-                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#3b82f6', marginBottom: '4px', textTransform: 'uppercase' }}>CONTACT DETAIL</div>
+               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#145c47'}` }}>
+                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#145c47', marginBottom: '4px', textTransform: 'uppercase' }}>CONTACT DETAIL</div>
                   <div style={{ fontSize: '12px', fontWeight: 700, color: '#ffffff' }}>{booking.phone || 'N/A'}</div>
                   <div style={{ fontSize: '10px', color: '#aaaaaa' }}>{booking.email || ''}</div>
                </div>
@@ -170,8 +170,8 @@ const BookingProofCard = ({ booking, onClose }) => {
 
             {/* Stay/Dining Metrics (NEW) */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '25px' }}>
-               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#3b82f6'}` }}>
-                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#3b82f6', marginBottom: '4px', textTransform: 'uppercase' }}>{isDine ? "GUEST COUNT" : "ROOMS / GUESTS"}</div>
+               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '12px', border: `1px solid ${isDine ? '#d4af37' : '#145c47'}` }}>
+                  <div style={{ fontSize: '9px', fontWeight: 800, color: isDine ? '#d4af37' : '#145c47', marginBottom: '4px', textTransform: 'uppercase' }}>{isDine ? "GUEST COUNT" : "ROOMS / GUESTS"}</div>
                   <div style={{ fontSize: '14px', fontWeight: 700, color: '#ffffff' }}>
                     {isDine ? `${booking.people_count} People` : `${booking.num_rooms || 1} Room(s) • ${booking.adults} Adults`}
                   </div>
@@ -197,7 +197,7 @@ const BookingProofCard = ({ booking, onClose }) => {
                </div>
             )}
 
-            <div style={{ background: isDine ? 'rgba(212, 175, 55, 0.05)' : 'rgba(59, 130, 246, 0.05)', padding: '15px 20px', borderRadius: '10px', marginBottom: '35px', border: `1px solid ${isDine ? '#d4af3766' : '#3b82f666'}` }}>
+            <div style={{ background: isDine ? 'rgba(212, 175, 55, 0.05)' : 'rgba(13, 92, 70, 0.05)', padding: '15px 20px', borderRadius: '10px', marginBottom: '35px', border: `1px solid ${isDine ? '#d4af3766' : '#145c4766'}` }}>
                <p style={{ margin: 0, fontSize: '12px', color: '#bbbbbb', lineHeight: '1.5', textAlign: 'center' }}>
                   {isDine ? "Present this QR code to the restaurant host." : "Present this QR code at the reception desk upon arrival."} This is a digitally verified reservation.
                </p>
@@ -208,7 +208,7 @@ const BookingProofCard = ({ booking, onClose }) => {
             {/* Bottom Row */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                <div style={{ maxWidth: '60%' }}>
-                  <h4 style={{ margin: '0 0 10px 0', fontSize: '12px', fontWeight: 900, color: isDine ? '#d4af37' : '#3b82f6', textTransform: 'uppercase' }}>Contact & Policies</h4>
+                  <h4 style={{ margin: '0 0 10px 0', fontSize: '12px', fontWeight: 900, color: isDine ? '#d4af37' : '#145c47', textTransform: 'uppercase' }}>Contact & Policies</h4>
                   <div style={{ fontSize: '12px', color: '#aaaaaa', lineHeight: '1.6' }}>
                      • Contact <strong>{booking.place_name}</strong>: {booking.place_phone}<br/>
                      • Location: {booking.place_location}<br/>
@@ -217,7 +217,7 @@ const BookingProofCard = ({ booking, onClose }) => {
                </div>
                
                <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-                  <div style={{ background: isDine ? '#d4af37' : '#3b82f6', padding: '10px 20px', borderRadius: '10px', color: isDine ? '#000000' : '#ffffff', textAlign: 'center', marginBottom: '15px' }}>
+                  <div style={{ background: isDine ? '#d4af37' : '#145c47', padding: '10px 20px', borderRadius: '10px', color: isDine ? '#000000' : '#ffffff', textAlign: 'center', marginBottom: '15px' }}>
                      <div style={{ fontSize: '14px', fontWeight: 900, textTransform: 'uppercase' }}>{isDine ? "TABLE RESERVED" : "ROOM RESERVED"}</div>
                      <div style={{ fontSize: '9px', fontWeight: 700 }}>{isDine ? "Enjoy your dining experience" : "Enjoy your stay experience"}</div>
                   </div>
@@ -227,10 +227,10 @@ const BookingProofCard = ({ booking, onClose }) => {
 
             {/* Welcome Badge */}
             <div style={{ position: 'absolute', bottom: '-20px', left: '50%', transform: 'translateX(-50%)' }}>
-               <div style={{ background: isDine ? '#d4af37' : '#3b82f6', padding: '6px 35px', borderRadius: '50px', color: isDine ? '#000000' : '#ffffff', fontWeight: 900, fontSize: '15px', textTransform: 'uppercase', letterSpacing: '2px', border: `4px solid ${isDine ? '#121212' : '#040b17'}` }}>WELCOME</div>
+               <div style={{ background: isDine ? '#d4af37' : '#145c47', padding: '6px 35px', borderRadius: '50px', color: isDine ? '#000000' : '#ffffff', fontWeight: 900, fontSize: '15px', textTransform: 'uppercase', letterSpacing: '2px', border: `4px solid ${isDine ? '#121212' : '#040b17'}` }}>WELCOME</div>
             </div>
           </div>
-          <div style={{ textAlign: 'center', marginTop: '25px', color: isDine ? '#d4af37' : '#3b82f6', fontSize: '10px', opacity: 0.5 }}>Thank you for booking with FindPlace.</div>
+          <div style={{ textAlign: 'center', marginTop: '25px', color: isDine ? '#d4af37' : '#145c47', fontSize: '10px', opacity: 0.5 }}>Thank you for booking with FindPlace.</div>
         </div>
       </div>
 
@@ -256,7 +256,7 @@ const BookingProofCard = ({ booking, onClose }) => {
         >
           {/* UI Header */}
           <div style={{ 
-            background: 'linear-gradient(135deg, #003580 0%, #001a40 100%)', 
+            background: 'linear-gradient(135deg, #0d3b2e 0%, #001a40 100%)', 
             padding: '24px 20px', 
             color: 'white', 
             position: 'relative', 
@@ -295,7 +295,7 @@ const BookingProofCard = ({ booking, onClose }) => {
                       background: copied ? '#ecfdf5' : '#f8fafc', 
                       border: '1px solid #e2e8f0', 
                       cursor: 'pointer', 
-                      color: copied ? '#10b981' : '#003580', 
+                      color: copied ? '#10b981' : '#0d3b2e', 
                       padding: '8px', 
                       borderRadius: '12px',
                       transition: 'all 0.2s'
@@ -319,7 +319,7 @@ const BookingProofCard = ({ booking, onClose }) => {
               </div>
               <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '18px', border: '1px solid #f1f5f9' }}>
                 <div style={{ fontSize: '10px', color: '#64748b', fontWeight: 800, textTransform: 'uppercase', marginBottom: '4px' }}>TYPE</div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#003580', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#0d3b2e', display: 'flex', alignItems: 'center', gap: '6px' }}>
                    {isDine ? <Utensils size={14} /> : <Bed size={14} />}
                    <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {isDine ? 'Dining' : (booking.room_name || 'Stay')}
@@ -337,16 +337,16 @@ const BookingProofCard = ({ booking, onClose }) => {
             </div>
 
             <div style={{ 
-              background: '#00358008', 
+              background: '#0d3b2e08', 
               padding: '16px', 
               borderRadius: '20px', 
               display: 'flex', 
               alignItems: 'center', 
               gap: '12px', 
-              color: '#003580',
-              border: '1px dashed #00358033' 
+              color: '#0d3b2e',
+              border: '1px dashed #0d3b2e33' 
             }}>
-               <div style={{ background: '#003580', color: 'white', padding: '8px', borderRadius: '10px' }}>
+               <div style={{ background: '#0d3b2e', color: 'white', padding: '8px', borderRadius: '10px' }}>
                 <MapPin size={16} />
                </div>
                <span style={{ fontSize: '0.75rem', fontWeight: 700, lineHeight: '1.4' }}>Present this QR at reception for instant check-in.</span>
@@ -368,7 +368,7 @@ const BookingProofCard = ({ booking, onClose }) => {
                  width: '100%', 
                  padding: '16px', 
                  borderRadius: '16px', 
-                 background: '#003580', 
+                 background: '#0d3b2e', 
                  color: 'white', 
                  border: 'none', 
                  fontWeight: 800, 
@@ -377,7 +377,7 @@ const BookingProofCard = ({ booking, onClose }) => {
                  alignItems: 'center', 
                  justifyContent: 'center', 
                  gap: '10px',
-                 boxShadow: '0 4px 12px rgba(0,53,128,0.2)'
+                 boxShadow: '0 4px 12px rgba(13, 59, 46,0.2)'
                }}
              >
                 <Download size={20} /> Download PDF
