@@ -30,7 +30,7 @@ exports.generateItinerary = async (req, res) => {
         }
 
         const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
+        const modelsToTry = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest"];
 
         const budgetContext = {
             "budget": "Rs. 5,000 - 10,000 per person/day. Focus on Guest Houses, Home-stays, and Public Transport.",
@@ -90,20 +90,87 @@ exports.generateItinerary = async (req, res) => {
         `;
 
         console.log("Requesting Gemini...");
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        let text = response.text();
-        
-        console.log("--- AI RAW RESPONSE ---");
-        console.log(text);
+        let generatedPlan = null;
+        let lastAiErr = null;
 
-        // Robust cleaning
-        text = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-        if (text.includes("{") && text.includes("}")) {
-            text = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
+        for (const modelName of modelsToTry) {
+            try {
+                console.log("Trying Gemini model:", modelName);
+                const model = genAI.getGenerativeModel({ model: modelName });
+                const result = await model.generateContent(prompt);
+                const response = await result.response;
+                let text = response.text();
+
+                // Robust cleaning
+                text = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+                if (text.includes("{") && text.includes("}")) {
+                    text = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
+                }
+
+                generatedPlan = JSON.parse(text);
+                if (generatedPlan && Array.isArray(generatedPlan.dailyPlans)) {
+                    break;
+                }
+            } catch (aiErr) {
+                lastAiErr = aiErr;
+                console.warn(`Gemini model ${modelName} failed:`, aiErr.message);
+            }
         }
 
-        const generatedPlan = JSON.parse(text);
+        // Graceful DB-backed fallback if Gemini is temporarily overloaded (503)
+        if (!generatedPlan) {
+            console.warn("All Gemini models unavailable, generating curated DB fallback itinerary:", lastAiErr?.message);
+            const [dbPlaces] = await db.promise().query(
+                "SELECT id, name, district, area, type, price, description FROM places WHERE status = 'approved' ORDER BY id DESC LIMIT 12"
+            );
+            const districtCoords = {
+                colombo: [6.9271, 79.8612],
+                galle: [6.0535, 80.2210],
+                matara: [5.9549, 80.5550],
+                kandy: [7.2906, 80.6337],
+                "nuwara eliya": [6.9497, 80.7891],
+                badulla: [6.8667, 81.0466],
+                gampaha: [7.2008, 79.8737],
+                kalutara: [6.5854, 79.9607],
+                hambantota: [6.1429, 81.1212],
+                trincomalee: [8.5874, 81.2152],
+            };
+            const daysCount = Math.max(1, Math.min(7, parseInt(durationDays) || 2));
+            const dailyPlans = [];
+            let eventId = 1;
+            const slots = ["09:00 AM", "12:30 PM", "04:00 PM", "07:30 PM"];
+
+            for (let d = 1; d <= daysCount; d++) {
+                const timeline = [];
+                for (let s = 0; s < slots.length; s++) {
+                    const p = dbPlaces.length > 0 ? dbPlaces[(d * 4 + s) % dbPlaces.length] : null;
+                    const distKey = (p?.district || (d === 1 ? baseLocation : endLocation) || "colombo").toLowerCase();
+                    const baseCoord = districtCoords[distKey] || [6.9271, 79.8612];
+                    const isFood = p?.type === "dine" || s === 1 || s === 3;
+                    timeline.push({
+                        id: eventId++,
+                        time: slots[s],
+                        title: p ? p.name : `${d === 1 ? baseLocation : endLocation} ${isFood ? "Ceylon Dining" : "Scenic Stop"}`,
+                        description: p?.description
+                            ? p.description.slice(0, 110)
+                            : `Curated ${vibe || "island"} experience near ${p?.area || endLocation}.`,
+                        category: isFood ? "food" : s === 2 ? "nature" : "hotel",
+                        lat: Number((baseCoord[0] + (s - 1.5) * 0.012).toFixed(4)),
+                        lng: Number((baseCoord[1] + (s - 1.5) * 0.012).toFixed(4)),
+                        price: p?.price ? `Rs. ${p.price}` : "Rs. 4,500",
+                        rating: 4.6
+                    });
+                }
+                dailyPlans.push({ dayNumber: d, timeline });
+            }
+
+            generatedPlan = {
+                tripTitle: `${baseLocation || "Colombo"} to ${endLocation || "Galle"} Escape`,
+                baseDate: departureDate || new Date().toISOString().split("T")[0],
+                totalDistanceKm: daysCount * 110,
+                dailyPlans
+            };
+        }
         
         // Robust Category Based Image Mapping
         const imageMap = {

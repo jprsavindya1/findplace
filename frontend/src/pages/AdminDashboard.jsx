@@ -17,7 +17,9 @@ import {
   Fuel,
   TrendingUp,
   Activity,
-  ArrowRight
+  ArrowRight,
+  Compass,
+  Plus
 } from "lucide-react";
 import { API_BASE_URL } from "../apiConfig";
 import "./AdminDashboard.css";
@@ -47,6 +49,14 @@ function AdminDashboard() {
   const [loadingUsers, setLoadingUsers] = useState(true);
   const [loadingPlaces, setLoadingPlaces] = useState(true);
   const [loadingStats, setLoadingStats] = useState(true);
+  const [popularLinks, setPopularLinks] = useState([]);
+  const [loadingPopular, setLoadingPopular] = useState(true);
+  const [popularFilterCat, setPopularFilterCat] = useState("All");
+  const [newPopular, setNewPopular] = useState({
+    category: "Domestic cities",
+    label: "",
+    search_keyword: "",
+  });
 
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
@@ -124,11 +134,24 @@ function AdminDashboard() {
     }
   };
 
+  const fetchPopularLinks = async () => {
+    setLoadingPopular(true);
+    try {
+      const res = await axios.get(`${API_BASE_URL}/api/admin/popular-links`);
+      setPopularLinks(res.data || []);
+    } catch (err) {
+      console.error("Failed to fetch popular links:", err);
+    } finally {
+      setLoadingPopular(false);
+    }
+  };
+
   useEffect(() => {
     fetchStats();
     fetchSettings();
     fetchUsers();
     fetchPlaces();
+    fetchPopularLinks();
     // eslint-disable-next-line
   }, []);
 
@@ -203,6 +226,34 @@ function AdminDashboard() {
     }
   };
 
+  const handleAddPopularLink = async (e) => {
+    e.preventDefault();
+    if (!newPopular.category.trim() || !newPopular.label.trim()) return;
+    try {
+      await axios.post(`${API_BASE_URL}/api/admin/popular-links`, newPopular, {
+        headers: { Authorization: "Bearer " + token },
+      });
+      setNewPopular({ ...newPopular, label: "", search_keyword: "" });
+      fetchPopularLinks();
+    } catch (err) {
+      console.error(err);
+      alert("Failed to add popular destination link");
+    }
+  };
+
+  const handleDeletePopularLink = async (id) => {
+    if (!window.confirm("Remove this destination link from homepage?")) return;
+    try {
+      await axios.delete(`${API_BASE_URL}/api/admin/popular-links/${id}`, {
+        headers: { Authorization: "Bearer " + token },
+      });
+      setPopularLinks((prev) => prev.filter((item) => item.id !== id));
+    } catch (err) {
+      console.error(err);
+      alert("Failed to delete link");
+    }
+  };
+
   /* ================= RENDER TABS ================= */
 
   const renderOverviewTab = () => {
@@ -261,7 +312,7 @@ function AdminDashboard() {
                         <div className="activity-marker"></div>
                         <div className="activity-content">
                           <p>New {item.type} <strong>{item.name}</strong> was added.</p>
-                          <span className="activity-time">{new Date(item.created_at).toLocaleDateString()}</span>
+                          <span className="activity-time">Listing #{item.created_at}</span>
                         </div>
                         <span className={`admin-status ${item.status}`}>{item.status}</span>
                       </div>
@@ -291,6 +342,162 @@ function AdminDashboard() {
             </div>
           </>
         )}
+      </motion.div>
+    );
+  };
+
+  const renderPopularLinksTab = () => {
+    const categories = ["All", ...Array.from(new Set(popularLinks.map((l) => l.category)))];
+    const filtered =
+      popularFilterCat === "All"
+        ? popularLinks
+        : popularLinks.filter((l) => l.category === popularFilterCat);
+
+    return (
+      <motion.div variants={staggerContainer} initial="hidden" animate="show" exit="hidden">
+        <motion.div variants={fadeUp} className="admin-header">
+          <h2>Popular Destinations</h2>
+          <p>Add or remove links shown in the &ldquo;Popular with travelers from Sri Lanka&rdquo; section on the homepage.</p>
+        </motion.div>
+
+        <motion.div variants={fadeUp} className="admin-card settings-card" style={{ marginBottom: "24px" }}>
+          <h3><Plus size={18} /> Add Destination Link</h3>
+          <form
+            onSubmit={handleAddPopularLink}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1.2fr 1fr auto",
+              gap: "12px",
+              marginTop: "14px",
+              alignItems: "end",
+            }}
+          >
+            <div>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: 700, marginBottom: "6px" }}>
+                Category Tab
+              </label>
+              <select
+                value={newPopular.category}
+                onChange={(e) => setNewPopular({ ...newPopular, category: e.target.value })}
+                style={{
+                  width: "100%",
+                  padding: "10px 12px",
+                  borderRadius: "10px",
+                  border: "1px solid var(--border-light)",
+                  background: "var(--bg-main)",
+                  color: "var(--text-main)",
+                }}
+              >
+                <option value="Domestic cities">Domestic cities</option>
+                <option value="Coastal Gems">Coastal Gems</option>
+                <option value="Nature & Culture">Nature &amp; Culture</option>
+              </select>
+            </div>
+            <div>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: 700, marginBottom: "6px" }}>
+                Display Label
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Ella boutique villas"
+                value={newPopular.label}
+                onChange={(e) => setNewPopular({ ...newPopular, label: e.target.value })}
+                required
+                style={{
+                  width: "100%",
+                  padding: "10px 12px",
+                  borderRadius: "10px",
+                  border: "1px solid var(--border-light)",
+                  background: "var(--bg-main)",
+                  color: "var(--text-main)",
+                }}
+              />
+            </div>
+            <div>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: 700, marginBottom: "6px" }}>
+                Search Keyword (Optional)
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Ella"
+                value={newPopular.search_keyword}
+                onChange={(e) => setNewPopular({ ...newPopular, search_keyword: e.target.value })}
+                style={{
+                  width: "100%",
+                  padding: "10px 12px",
+                  borderRadius: "10px",
+                  border: "1px solid var(--border-light)",
+                  background: "var(--bg-main)",
+                  color: "var(--text-main)",
+                }}
+              />
+            </div>
+            <button type="submit" className="admin-btn primary" style={{ height: "40px", whiteSpace: "nowrap" }}>
+              <Plus size={16} /> Add Link
+            </button>
+          </form>
+        </motion.div>
+
+        <motion.div variants={fadeUp} style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "16px" }}>
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setPopularFilterCat(cat)}
+              className={`admin-btn ${popularFilterCat === cat ? "primary" : ""}`}
+              style={{
+                padding: "7px 14px",
+                borderRadius: "999px",
+                border: "1px solid var(--border-light)",
+              }}
+            >
+              {cat}
+            </button>
+          ))}
+        </motion.div>
+
+        <motion.div variants={fadeUp} className="admin-table-container">
+          {loadingPopular ? (
+            <p style={{ padding: "20px", color: "var(--text-muted)" }}>Loading destination links...</p>
+          ) : (
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Category</th>
+                  <th>Label</th>
+                  <th>Search Keyword</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtered.map((item) => (
+                  <tr key={item.id}>
+                    <td style={{ fontFamily: "var(--font-mono, monospace)", fontSize: "13px", color: "var(--text-muted)" }}>
+                      #{item.id}
+                    </td>
+                    <td>
+                      <span className="admin-status approved">{item.category}</span>
+                    </td>
+                    <td style={{ fontWeight: 600 }}>{item.label}</td>
+                    <td style={{ color: "var(--text-muted)" }}>{item.search_keyword || item.label.split(" ")[0]}</td>
+                    <td>
+                      <div className="admin-actions">
+                        <button
+                          className="admin-btn delete"
+                          onClick={() => handleDeletePopularLink(item.id)}
+                          title="Remove link"
+                        >
+                          <Trash2 size={15} /> Remove
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </motion.div>
       </motion.div>
     );
   };
@@ -481,6 +688,14 @@ function AdminDashboard() {
         >
           <Users size={20} /> User Management
         </motion.button>
+        <motion.button 
+          whileHover={{ x: 5 }}
+          whileTap={{ scale: 0.98 }}
+          className={`admin-sidebar-btn ${activeTab === "popular" ? "active" : ""}`} 
+          onClick={() => setActiveTab("popular")}
+        >
+          <Compass size={20} /> Popular Links
+        </motion.button>
 
         <div className="sidebar-group-label mt-4">Configure</div>
         <motion.button 
@@ -498,6 +713,7 @@ function AdminDashboard() {
           {activeTab === "overview" && renderOverviewTab()}
           {activeTab === "places" && renderPlacesTab()}
           {activeTab === "users" && renderUsersTab()}
+          {activeTab === "popular" && renderPopularLinksTab()}
           {activeTab === "settings" && renderSettingsTab()}
         </AnimatePresence>
       </main>

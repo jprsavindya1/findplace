@@ -45,16 +45,10 @@ const InteractiveMap = ({ timeline }) => {
         style={{ height: "100%", width: "100%" }}
         className="dark-map"
       >
-        {/* Dark theme tile layer via CartoDB */}
+        {/* Clean Voyager Travel Map Tile Layer via CartoDB */}
         <TileLayer
-          attribution='&copy; CARTO'
-          url="https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png"
-        />
-        
-        {/* Labels layer added on top to ensure text readability */}
-        <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png"
-          zIndex={10}
+          attribution='&copy; OpenStreetMap &copy; CARTO'
+          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
         />
 
         {timeline.map((event, index) => {

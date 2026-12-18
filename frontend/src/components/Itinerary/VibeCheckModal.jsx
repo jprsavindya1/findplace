@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Map, Coffee, Compass, MapPin, Clock, Plus, Minus, Calendar,
   User, Users, Baby, UsersRound, Bus, Car, Train,
-  Accessibility, Coins, Banknote, Gem, Star
+  Accessibility, Coins, Banknote, Gem, Star, Sparkles, ShieldCheck, ArrowLeft
 } from 'lucide-react';
 import './VibeCheck.css';
 
 const VibeCheckModal = ({ onClose, onSubmit }) => {
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [preferences, setPreferences] = useState({
     baseLocation: 'Colombo',
@@ -48,12 +50,86 @@ const VibeCheckModal = ({ onClose, onSubmit }) => {
 
   return (
     <div className="vibe-modal-overlay">
-      <motion.div 
-        className="vibe-modal"
-        initial={{ scale: 0.8, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.8, opacity: 0 }}
-      >
+      {/* Atmospheric Ceylon Scenic & Topographic Backdrop */}
+      <div
+        className="vibe-backdrop-scenic"
+        style={{ backgroundImage: "url('/explore/smart_planner_bg.jpg')" }}
+        aria-hidden="true"
+      />
+      <div className="vibe-backdrop-photo" aria-hidden="true" />
+      <div className="vibe-backdrop-topo" aria-hidden="true" />
+
+      <div className="vibe-studio-shell">
+        {/* LEFT: TRUST & VISUAL SRI LANKA SHOWCASE */}
+        <motion.div
+          className="vibe-showcase-panel"
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <button
+            type="button"
+            className="vibe-back-explore"
+            onClick={() => navigate('/customer')}
+          >
+            <ArrowLeft size={15} />
+            <span>Back to Explore</span>
+          </button>
+
+          <div className="vibe-showcase-badge">
+            <Sparkles size={13} />
+            <span>AI CEYLON ROUTE STUDIO</span>
+          </div>
+
+          <h1 className="vibe-showcase-title">
+            Craft Your <em className="vibe-showcase-serif">Sri Lanka</em> Journey
+          </h1>
+          <p className="vibe-showcase-sub">
+            Powered by Gemini AI &amp; verified FindPlace stays, oceanfront dining tables, and real island road distances.
+          </p>
+
+          <div className="vibe-collage-grid">
+            <div className="vibe-collage-card">
+              <img src="/destinations/galle.png" alt="Galle Coast" />
+              <span>Galle Coast</span>
+            </div>
+            <div className="vibe-collage-card">
+              <img src="/destinations/sigiriya.png" alt="Sigiriya Heritage" />
+              <span>Sigiriya Heritage</span>
+            </div>
+            <div className="vibe-collage-card">
+              <img src="/destinations/ella.png" alt="Ella Highlands" />
+              <span>Ella Highlands</span>
+            </div>
+            <div className="vibe-collage-card">
+              <img src="/explore/dining_portal_ceylon.jpg" alt="Ceylon Dining" />
+              <span>Ceylon Dining</span>
+            </div>
+          </div>
+
+          <div className="vibe-trust-list">
+            <div className="vibe-trust-item">
+              <ShieldCheck size={16} />
+              <span>Verified GPS coordinates &amp; LKR fuel cost estimates</span>
+            </div>
+            <div className="vibe-trust-item">
+              <Map size={16} />
+              <span>Day-by-day interactive route map &amp; weather</span>
+            </div>
+            <div className="vibe-trust-item">
+              <Compass size={16} />
+              <span>Tailored to your pace, diet &amp; travel companions</span>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* RIGHT: 5-STEP WIZARD */}
+        <motion.div
+          className="vibe-modal"
+          initial={{ scale: 0.96, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.96, opacity: 0 }}
+        >
         <div className="vibe-header">
           <h2>Plan Your Next Adventure ✨</h2>
           <p>Step {step} of 5 - Let AI craft the perfect itinerary.</p>
@@ -297,6 +373,23 @@ const VibeCheckModal = ({ onClose, onSubmit }) => {
 
         </div>
       </motion.div>
+      </div>
+
+      {/* Popular Sri Lankan Route Chips (Always 100% Visible) */}
+      <div className="vibe-bottom-routes" aria-hidden="true">
+        <div className="vibe-route-chip">
+          <MapPin size={13} /> Colombo → Galle · 125 km
+        </div>
+        <div className="vibe-route-chip">
+          <Sparkles size={13} /> Kandy → Ella · Scenic Tea Route
+        </div>
+        <div className="vibe-route-chip">
+          <Compass size={13} /> Sigiriya · Cultural Triangle
+        </div>
+        <div className="vibe-route-chip">
+          <Coffee size={13} /> Mirissa · Sunset Dining
+        </div>
+      </div>
     </div>
   );
 };

@@ -321,4 +321,131 @@ router.put(
   }
 );
 
+/* ========================================================
+   ================ POPULAR TRAVELER LINKS ================
+   ======================================================== */
+
+const DEFAULT_POPULAR_LINKS = [
+  ["Domestic cities", "Ella hotels", "Ella"],
+  ["Domestic cities", "Kandy hotels", "Kandy"],
+  ["Domestic cities", "Nuwara Eliya hotels", "Nuwara Eliya"],
+  ["Domestic cities", "Bentota hotels", "Bentota"],
+  ["Domestic cities", "Weligama hotels", "Weligama"],
+  ["Domestic cities", "Mirissa hotels", "Mirissa"],
+  ["Domestic cities", "Hatton hotels", "Hatton"],
+  ["Domestic cities", "Galle hotels", "Galle"],
+  ["Domestic cities", "Anuradhapura hotels", "Anuradhapura"],
+  ["Domestic cities", "Negombo hotels", "Negombo"],
+  ["Domestic cities", "Haputale hotels", "Haputale"],
+  ["Domestic cities", "Ahangama hotels", "Ahangama"],
+  ["Domestic cities", "Polonnaruwa hotels", "Polonnaruwa"],
+  ["Domestic cities", "Jaffna hotels", "Jaffna"],
+  ["Domestic cities", "Colombo hotels", "Colombo"],
+  ["Domestic cities", "Pasikuda hotels", "Pasikuda"],
+  ["Domestic cities", "Hikkaduwa hotels", "Hikkaduwa"],
+  ["Domestic cities", "Habarana hotels", "Habarana"],
+  ["Domestic cities", "Trincomalee hotels", "Trincomalee"],
+  ["Domestic cities", "Tangalle hotels", "Tangalle"],
+  ["Coastal Gems", "Bentota resorts", "Bentota"],
+  ["Coastal Gems", "Mirissa villas", "Mirissa"],
+  ["Coastal Gems", "Hikkaduwa cabanas", "Hikkaduwa"],
+  ["Coastal Gems", "Trincomalee hotels", "Trincomalee"],
+  ["Coastal Gems", "Tangalle resorts", "Tangalle"],
+  ["Coastal Gems", "Arugam Bay surf stays", "Arugam Bay"],
+  ["Coastal Gems", "Weligama villas", "Weligama"],
+  ["Coastal Gems", "Matara hotels", "Matara"],
+  ["Coastal Gems", "Pasikuda resorts", "Pasikuda"],
+  ["Coastal Gems", "Kalpitiya camps", "Kalpitiya"],
+  ["Coastal Gems", "Dickwella villas", "Dickwella"],
+  ["Coastal Gems", "Nilaveli hotels", "Nilaveli"],
+  ["Coastal Gems", "Unawatuna villas", "Unawatuna"],
+  ["Coastal Gems", "Ahungalla hotels", "Ahungalla"],
+  ["Coastal Gems", "Beruwala resorts", "Beruwala"],
+  ["Nature & Culture", "Sigiriya lodges", "Sigiriya"],
+  ["Nature & Culture", "Dambulla hotels", "Dambulla"],
+  ["Nature & Culture", "Yala safari camps", "Yala"],
+  ["Nature & Culture", "Wilpattu lodges", "Wilpattu"],
+  ["Nature & Culture", "Udawalawa stays", "Udawalawa"],
+  ["Nature & Culture", "Belihuloya eco resorts", "Belihuloya"],
+  ["Nature & Culture", "Knuckles forest lodges", "Knuckles"],
+  ["Nature & Culture", "Kitulgala adventure camps", "Kitulgala"],
+  ["Nature & Culture", "Sinharaja eco lodges", "Sinharaja"],
+  ["Nature & Culture", "Ella cabanas", "Ella"],
+];
+
+let popularTableReady = false;
+async function ensurePopularLinksTable() {
+  if (popularTableReady) return;
+  await db.promise().query(`
+    CREATE TABLE IF NOT EXISTS popular_links (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      category VARCHAR(100) NOT NULL,
+      label VARCHAR(120) NOT NULL,
+      search_keyword VARCHAR(120) DEFAULT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+  const [countRows] = await db.promise().query("SELECT COUNT(*) as cnt FROM popular_links");
+  if ((countRows[0]?.cnt || 0) === 0) {
+    await db.promise().query(
+      "INSERT INTO popular_links (category, label, search_keyword) VALUES ?",
+      [DEFAULT_POPULAR_LINKS]
+    );
+  }
+  popularTableReady = true;
+}
+
+router.get("/popular-links", async (req, res) => {
+  try {
+    await ensurePopularLinksTable();
+    const [rows] = await db.promise().query(
+      "SELECT id, category, label, search_keyword FROM popular_links ORDER BY id ASC"
+    );
+    res.json(rows);
+  } catch (err) {
+    console.error("Error fetching popular links:", err);
+    res.status(500).json({ message: "Failed to load popular links" });
+  }
+});
+
+router.post("/popular-links", verifyToken, verifyAdmin, async (req, res) => {
+  try {
+    await ensurePopularLinksTable();
+    const category = (req.body.category || "").trim();
+    const label = (req.body.label || "").trim();
+    const searchKeyword = (req.body.search_keyword || label.split(" ")[0] || "").trim();
+
+    if (!category || !label) {
+      return res.status(400).json({ message: "Category and label are required" });
+    }
+
+    const [result] = await db.promise().query(
+      "INSERT INTO popular_links (category, label, search_keyword) VALUES (?, ?, ?)",
+      [category, label, searchKeyword]
+    );
+
+    res.status(201).json({
+      id: result.insertId,
+      category,
+      label,
+      search_keyword: searchKeyword,
+    });
+  } catch (err) {
+    console.error("Error adding popular link:", err);
+    res.status(500).json({ message: "Failed to add popular link" });
+  }
+});
+
+router.delete("/popular-links/:id", verifyToken, verifyAdmin, async (req, res) => {
+  try {
+    await ensurePopularLinksTable();
+    const { id } = req.params;
+    await db.promise().query("DELETE FROM popular_links WHERE id = ?", [id]);
+    res.json({ message: "Popular link deleted" });
+  } catch (err) {
+    console.error("Error deleting popular link:", err);
+    res.status(500).json({ message: "Failed to delete popular link" });
+  }
+});
+
 module.exports = router;
